@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PhotoDew</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="pd-card pd-popup">
+      <header class="pd-brand">
+        <div class="pd-brand__title">
+          <span class="pd-brand__dot" aria-hidden="true"></span>
+          <span>PhotoDew</span>
+        </div>
+        <span class="pd-pill">0 B Upload</span>
+      </header>
+      <p class="pd-desc">
+        Right-click any image on any webpage and choose <strong>Edit with PhotoDew</strong>.
+        Images stay 100% in your browser.
+      </p>
+      <div class="pd-actions">
+        <button id="capture-btn" type="button" class="pd-btn pd-btn--primary">
+          Capture visible page &amp; edit
+        </button>
+        <button id="open-btn" type="button" class="pd-btn">
+          Open PhotoDew
+        </button>
+      </div>
+      <footer class="pd-footer">
+        <span id="target-label">photodew.com</span>
+        <button id="options-btn" type="button" class="pd-link">Settings</button>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "extName": { "message": "使用 PhotoDew 编辑" },
+  "extDescription": { "message": "在任意网页图片上右键，零上传直达 PhotoDew 浏览器本地精修。" },
+  "menuEditImage": { "message": "使用 PhotoDew 编辑" },
+  "menuCaptureTab": { "message": "截取当前页面到 PhotoDew 编辑" }
+}

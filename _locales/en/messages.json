@@ -1,0 +1,6 @@
+{
+  "extName": { "message": "Edit with PhotoDew" },
+  "extDescription": { "message": "Right-click any image to edit it locally in PhotoDew — 100% in-browser, zero server upload." },
+  "menuEditImage": { "message": "Edit with PhotoDew" },
+  "menuCaptureTab": { "message": "Capture visible page to PhotoDew" }
+}

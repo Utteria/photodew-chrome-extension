@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PhotoDew Extension Settings</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="pd-card pd-options">
+      <header class="pd-brand">
+        <div class="pd-brand__title">
+          <span class="pd-brand__dot" aria-hidden="true"></span>
+          <span>PhotoDew Extension</span>
+        </div>
+        <span class="pd-pill">Open Source · MIT</span>
+      </header>
+      <p class="pd-desc">
+        Choose which PhotoDew environment opens when you right-click an image.
+      </p>
+      <div class="pd-field">
+        <label for="env-select">Target environment</label>
+        <select id="env-select" class="pd-select">
+          <option value="https://photodew.com">Production (https://photodew.com)</option>
+          <option value="https://beta.photodew.com">Beta (https://beta.photodew.com)</option>
+          <option value="http://localhost:5173">Local Dev (http://localhost:5173)</option>
+        </select>
+      </div>
+      <div class="pd-actions">
+        <button id="save-btn" type="button" class="pd-btn pd-btn--primary">Save</button>
+      </div>
+      <footer class="pd-footer">
+        <span id="status"></span>
+        <a class="pd-link" href="https://github.com/Utteria/photodew-chrome-extension" target="_blank" rel="noreferrer">
+          GitHub Source
+        </a>
+      </footer>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
