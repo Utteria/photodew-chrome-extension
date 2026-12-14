@@ -17,9 +17,7 @@
   "host_permissions": [
     "https://photodew.com/*",
     "https://www.photodew.com/*",
-    "https://beta.photodew.com/*",
-    "http://localhost:*/*",
-    "http://127.0.0.1:*/*"
+    "https://beta.photodew.com/*"
   ],
   "background": {
     "service_worker": "background.js",
@@ -30,9 +28,7 @@
       "matches": [
         "https://photodew.com/*",
         "https://www.photodew.com/*",
-        "https://beta.photodew.com/*",
-        "http://localhost:*/*",
-        "http://127.0.0.1:*/*"
+        "https://beta.photodew.com/*"
       ],
       "js": ["content-handoff.js"],
       "run_at": "document_idle"
