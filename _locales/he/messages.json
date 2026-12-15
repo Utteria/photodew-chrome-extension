@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "עריכה באמצעות PhotoDew" },
+  "extDescription": { "message": "לחצו לחיצה ימנית על כל תמונה כדי לערוך אותה מקומית ב-PhotoDew — 100% בדפדפן, ללא העלאה לשרת." },
+  "menuEditImage": { "message": "עריכה באמצעות PhotoDew" },
+  "menuCaptureTab": { "message": "צילום החלק הגלוי בדף ל-PhotoDew" },
+  "popupBadge": { "message": "0 B העלאה" },
+  "popupDesc": { "message": "לחצו לחיצה ימנית על כל תמונה בכל דף אינטרנט ובחרו עריכה באמצעות PhotoDew. התמונות נשארות 100% בדפדפן שלכם." },
+  "popupCaptureBtn": { "message": "צילום הדף הגלוי ועריכה" },
+  "popupOpenBtn": { "message": "פתיחת PhotoDew" },
+  "popupSettingsBtn": { "message": "הגדרות" },
+  "optionsTitle": { "message": "תוסף PhotoDew" },
+  "optionsBadge": { "message": "קוד פתוח · MIT" },
+  "optionsDesc": { "message": "בחרו איזו סביבת PhotoDew תיפתח בעת לחיצה ימנית על תמונה." },
+  "optionsEnvLabel": { "message": "סביבת יעד" },
+  "optionsEnvProd": { "message": "ייצור (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "בטא (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "שמירה" },
+  "optionsSaved": { "message": "נשמר." },
+  "optionsSourceLink": { "message": "קוד מקור ב-GitHub" }
+}

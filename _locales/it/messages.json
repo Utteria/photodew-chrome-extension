@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Modifica con PhotoDew" },
+  "extDescription": { "message": "Fai clic destro su qualsiasi immagine per modificarla localmente in PhotoDew: 100% nel browser, zero caricamenti sul server." },
+  "menuEditImage": { "message": "Modifica con PhotoDew" },
+  "menuCaptureTab": { "message": "Cattura pagina visibile in PhotoDew" },
+  "popupBadge": { "message": "0 B caricati" },
+  "popupDesc": { "message": "Fai clic destro su qualsiasi immagine in una pagina web e scegli Modifica con PhotoDew. Le immagini restano al 100% nel tuo browser." },
+  "popupCaptureBtn": { "message": "Cattura pagina visibile e modifica" },
+  "popupOpenBtn": { "message": "Apri PhotoDew" },
+  "popupSettingsBtn": { "message": "Impostazioni" },
+  "optionsTitle": { "message": "Estensione PhotoDew" },
+  "optionsBadge": { "message": "Open Source · MIT" },
+  "optionsDesc": { "message": "Scegli quale ambiente PhotoDew aprire quando fai clic destro su un’immagine." },
+  "optionsEnvLabel": { "message": "Ambiente di destinazione" },
+  "optionsEnvProd": { "message": "Produzione (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Salva" },
+  "optionsSaved": { "message": "Salvato." },
+  "optionsSourceLink": { "message": "Codice su GitHub" }
+}

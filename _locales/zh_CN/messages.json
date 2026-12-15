@@ -1,6 +1,20 @@
 {
   "extName": { "message": "使用 PhotoDew 编辑" },
-  "extDescription": { "message": "在任意网页图片上右键，零上传直达 PhotoDew 浏览器本地精修。" },
+  "extDescription": { "message": "在任意网页图片上右键，即可在 PhotoDew 中本地编辑——100% 浏览器内处理，零服务器上传。" },
   "menuEditImage": { "message": "使用 PhotoDew 编辑" },
-  "menuCaptureTab": { "message": "截取当前页面到 PhotoDew 编辑" }
+  "menuCaptureTab": { "message": "截取可见页面到 PhotoDew" },
+  "popupBadge": { "message": "0 B 上传" },
+  "popupDesc": { "message": "在任意网页的图片上点击右键并选择“使用 PhotoDew 编辑”。图片 100% 保留在您的浏览器本地。" },
+  "popupCaptureBtn": { "message": "截取可见页面并编辑" },
+  "popupOpenBtn": { "message": "打开 PhotoDew" },
+  "popupSettingsBtn": { "message": "设置" },
+  "optionsTitle": { "message": "PhotoDew 扩展程序" },
+  "optionsBadge": { "message": "开源 · MIT" },
+  "optionsDesc": { "message": "选择右键点击图片时打开的 PhotoDew 环境。" },
+  "optionsEnvLabel": { "message": "目标环境" },
+  "optionsEnvProd": { "message": "正式版 (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "测试版 (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "保存" },
+  "optionsSaved": { "message": "已保存。" },
+  "optionsSourceLink": { "message": "GitHub 源码" }
 }

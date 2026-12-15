@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Edit dengan PhotoDew" },
+  "extDescription": { "message": "Klik kanan mana-mana imej untuk mengeditnya secara setempat dalam PhotoDew — 100% dalam pelayar, tiada muat naik pelayan." },
+  "menuEditImage": { "message": "Edit dengan PhotoDew" },
+  "menuCaptureTab": { "message": "Tangkap halaman kelihatan ke PhotoDew" },
+  "popupBadge": { "message": "0 B Muat Naik" },
+  "popupDesc": { "message": "Klik kanan mana-mana imej di mana-mana halaman web dan pilih Edit dengan PhotoDew. Imej kekal 100% dalam pelayar anda." },
+  "popupCaptureBtn": { "message": "Tangkap halaman kelihatan & edit" },
+  "popupOpenBtn": { "message": "Buka PhotoDew" },
+  "popupSettingsBtn": { "message": "Tetapan" },
+  "optionsTitle": { "message": "Sambungan PhotoDew" },
+  "optionsBadge": { "message": "Sumber Terbuka · MIT" },
+  "optionsDesc": { "message": "Pilih persekitaran PhotoDew yang dibuka apabila anda mengklik kanan imej." },
+  "optionsEnvLabel": { "message": "Persekitaran sasaran" },
+  "optionsEnvProd": { "message": "Pengeluaran (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Simpan" },
+  "optionsSaved": { "message": "Disimpan." },
+  "optionsSourceLink": { "message": "Sumber GitHub" }
+}

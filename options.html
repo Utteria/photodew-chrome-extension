@@ -11,27 +11,26 @@
       <header class="pd-brand">
         <div class="pd-brand__title">
           <span class="pd-brand__dot" aria-hidden="true"></span>
-          <span>PhotoDew Extension</span>
+          <span data-i18n="optionsTitle">PhotoDew Extension</span>
         </div>
-        <span class="pd-pill">Open Source · MIT</span>
+        <span class="pd-pill" data-i18n="optionsBadge">Open Source · MIT</span>
       </header>
-      <p class="pd-desc">
+      <p class="pd-desc" data-i18n="optionsDesc">
         Choose which PhotoDew environment opens when you right-click an image.
       </p>
       <div class="pd-field">
-        <label for="env-select">Target environment</label>
+        <label for="env-select" data-i18n="optionsEnvLabel">Target environment</label>
         <select id="env-select" class="pd-select">
-          <option value="https://photodew.com">Production (https://photodew.com)</option>
-          <option value="https://beta.photodew.com">Beta (https://beta.photodew.com)</option>
-          <option value="http://localhost:5173">Local Dev (http://localhost:5173)</option>
+          <option value="https://photodew.com" data-i18n="optionsEnvProd">Production (https://photodew.com)</option>
+          <option value="https://beta.photodew.com" data-i18n="optionsEnvBeta">Beta (https://beta.photodew.com)</option>
         </select>
       </div>
       <div class="pd-actions">
-        <button id="save-btn" type="button" class="pd-btn pd-btn--primary">Save</button>
+        <button id="save-btn" type="button" class="pd-btn pd-btn--primary" data-i18n="optionsSaveBtn">Save</button>
       </div>
       <footer class="pd-footer">
         <span id="status"></span>
-        <a class="pd-link" href="https://github.com/Utteria/photodew-chrome-extension" target="_blank" rel="noreferrer">
+        <a class="pd-link" href="https://github.com/Utteria/photodew-chrome-extension" target="_blank" rel="noreferrer" data-i18n="optionsSourceLink">
           GitHub Source
         </a>
       </footer>

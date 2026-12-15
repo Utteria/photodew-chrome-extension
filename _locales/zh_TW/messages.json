@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "使用 PhotoDew 編輯" },
+  "extDescription": { "message": "在任意網頁圖片上按右鍵，即可在 PhotoDew 中本機編輯——100% 瀏覽器內處理，零伺服器上傳。" },
+  "menuEditImage": { "message": "使用 PhotoDew 編輯" },
+  "menuCaptureTab": { "message": "擷取可見頁面至 PhotoDew" },
+  "popupBadge": { "message": "0 B 上傳" },
+  "popupDesc": { "message": "在任意網頁的圖片上按右鍵並選擇「使用 PhotoDew 編輯」。圖片 100% 保留在您的瀏覽器中。" },
+  "popupCaptureBtn": { "message": "擷取可見頁面並編輯" },
+  "popupOpenBtn": { "message": "開啟 PhotoDew" },
+  "popupSettingsBtn": { "message": "設定" },
+  "optionsTitle": { "message": "PhotoDew 擴充功能" },
+  "optionsBadge": { "message": "開源 · MIT" },
+  "optionsDesc": { "message": "選擇在圖片上按右鍵時開啟的 PhotoDew 環境。" },
+  "optionsEnvLabel": { "message": "目標環境" },
+  "optionsEnvProd": { "message": "正式版 (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "測試版 (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "儲存" },
+  "optionsSaved": { "message": "已儲存。" },
+  "optionsSourceLink": { "message": "GitHub 原始碼" }
+}

@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Modifier avec PhotoDew" },
+  "extDescription": { "message": "Faites un clic droit sur n’importe quelle image pour la modifier localement dans PhotoDew — 100 % dans le navigateur, zéro téléversement." },
+  "menuEditImage": { "message": "Modifier avec PhotoDew" },
+  "menuCaptureTab": { "message": "Capturer la page visible dans PhotoDew" },
+  "popupBadge": { "message": "0 o téléversé" },
+  "popupDesc": { "message": "Faites un clic droit sur une image de n’importe quelle page web et choisissez Modifier avec PhotoDew. Les images restent à 100 % dans votre navigateur." },
+  "popupCaptureBtn": { "message": "Capturer la page visible et modifier" },
+  "popupOpenBtn": { "message": "Ouvrir PhotoDew" },
+  "popupSettingsBtn": { "message": "Paramètres" },
+  "optionsTitle": { "message": "Extension PhotoDew" },
+  "optionsBadge": { "message": "Open Source · MIT" },
+  "optionsDesc": { "message": "Choisissez l’environnement PhotoDew à ouvrir lorsque vous faites un clic droit sur une image." },
+  "optionsEnvLabel": { "message": "Environnement cible" },
+  "optionsEnvProd": { "message": "Production (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Bêta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Enregistrer" },
+  "optionsSaved": { "message": "Enregistré." },
+  "optionsSourceLink": { "message": "Code source GitHub" }
+}

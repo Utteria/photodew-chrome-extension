@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "PhotoDew से संपादित करें" },
+  "extDescription": { "message": "किसी भी छवि पर राइट-क्लिक करें और उसे PhotoDew में स्थानीय रूप से संपादित करें — 100% ब्राउज़र में, सर्वर पर कोई अपलोड नहीं।" },
+  "menuEditImage": { "message": "PhotoDew से संपादित करें" },
+  "menuCaptureTab": { "message": "दिखने वाला पृष्ठ PhotoDew में कैप्चर करें" },
+  "popupBadge": { "message": "0 B अपलोड" },
+  "popupDesc": { "message": "किसी भी वेबपेज पर किसी भी छवि पर राइट-क्लिक करें और PhotoDew से संपादित करें चुनें। छवियाँ 100% आपके ब्राउज़र में ही रहती हैं।" },
+  "popupCaptureBtn": { "message": "दिखने वाला पृष्ठ कैप्चर और संपादित करें" },
+  "popupOpenBtn": { "message": "PhotoDew खोलें" },
+  "popupSettingsBtn": { "message": "सेटिंग्स" },
+  "optionsTitle": { "message": "PhotoDew एक्सटेंशन" },
+  "optionsBadge": { "message": "ओपन सोर्स · MIT" },
+  "optionsDesc": { "message": "चुनें कि किसी छवि पर राइट-क्लिक करने पर कौन-सा PhotoDew वातावरण खुले।" },
+  "optionsEnvLabel": { "message": "लक्ष्य वातावरण" },
+  "optionsEnvProd": { "message": "प्रोडक्शन (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "बीटा (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "सहेजें" },
+  "optionsSaved": { "message": "सहेजा गया।" },
+  "optionsSourceLink": { "message": "GitHub स्रोत" }
+}

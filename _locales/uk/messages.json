@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Редагувати в PhotoDew" },
+  "extDescription": { "message": "Клацніть правою кнопкою на будь-якому зображенні, щоб редагувати його локально в PhotoDew — 100% у браузері, без завантаження на сервер." },
+  "menuEditImage": { "message": "Редагувати в PhotoDew" },
+  "menuCaptureTab": { "message": "Зробити знімок видимої сторінки в PhotoDew" },
+  "popupBadge": { "message": "0 Б завантаження" },
+  "popupDesc": { "message": "Клацніть правою кнопкою на будь-якому зображенні на вебсторінці та виберіть «Редагувати в PhotoDew». Зображення на 100% залишаються у вашому браузері." },
+  "popupCaptureBtn": { "message": "Зняти видиму сторінку та редагувати" },
+  "popupOpenBtn": { "message": "Відкрити PhotoDew" },
+  "popupSettingsBtn": { "message": "Налаштування" },
+  "optionsTitle": { "message": "Розширення PhotoDew" },
+  "optionsBadge": { "message": "Відкритий код · MIT" },
+  "optionsDesc": { "message": "Виберіть середовище PhotoDew, яке відкриватиметься після клацання правою кнопкою на зображенні." },
+  "optionsEnvLabel": { "message": "Цільове середовище" },
+  "optionsEnvProd": { "message": "Основне (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Бета (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Зберегти" },
+  "optionsSaved": { "message": "Збережено." },
+  "optionsSourceLink": { "message": "Вихідний код на GitHub" }
+}

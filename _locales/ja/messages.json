@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "PhotoDew で編集" },
+  "extDescription": { "message": "任意の画像を右クリックして PhotoDew でローカル編集。100% ブラウザ内で完結し、サーバーへのアップロードはありません。" },
+  "menuEditImage": { "message": "PhotoDew で編集" },
+  "menuCaptureTab": { "message": "表示中のページを PhotoDew にキャプチャ" },
+  "popupBadge": { "message": "アップロード 0 B" },
+  "popupDesc": { "message": "任意の Web ページ上の画像を右クリックして「PhotoDew で編集」を選択してください。画像は 100% ブラウザ内に留まります。" },
+  "popupCaptureBtn": { "message": "表示中のページをキャプチャして編集" },
+  "popupOpenBtn": { "message": "PhotoDew を開く" },
+  "popupSettingsBtn": { "message": "設定" },
+  "optionsTitle": { "message": "PhotoDew 拡張機能" },
+  "optionsBadge": { "message": "オープンソース · MIT" },
+  "optionsDesc": { "message": "画像を右クリックしたときに開く PhotoDew 環境を選択します。" },
+  "optionsEnvLabel": { "message": "接続先環境" },
+  "optionsEnvProd": { "message": "本番環境 (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "ベータ版 (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "保存" },
+  "optionsSaved": { "message": "保存しました。" },
+  "optionsSourceLink": { "message": "GitHub ソース" }
+}

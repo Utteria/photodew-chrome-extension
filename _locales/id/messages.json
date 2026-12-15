@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Edit dengan PhotoDew" },
+  "extDescription": { "message": "Klik kanan gambar apa pun untuk mengeditnya secara lokal di PhotoDew — 100% di browser, tanpa unggah ke server." },
+  "menuEditImage": { "message": "Edit dengan PhotoDew" },
+  "menuCaptureTab": { "message": "Tangkap halaman yang terlihat ke PhotoDew" },
+  "popupBadge": { "message": "0 B Unggahan" },
+  "popupDesc": { "message": "Klik kanan gambar apa pun di halaman web dan pilih Edit dengan PhotoDew. Gambar tetap 100% berada di browser Anda." },
+  "popupCaptureBtn": { "message": "Tangkap halaman yang terlihat & edit" },
+  "popupOpenBtn": { "message": "Buka PhotoDew" },
+  "popupSettingsBtn": { "message": "Pengaturan" },
+  "optionsTitle": { "message": "Ekstensi PhotoDew" },
+  "optionsBadge": { "message": "Sumber Terbuka · MIT" },
+  "optionsDesc": { "message": "Pilih lingkungan PhotoDew yang akan dibuka saat Anda mengklik kanan gambar." },
+  "optionsEnvLabel": { "message": "Lingkungan target" },
+  "optionsEnvProd": { "message": "Produksi (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Simpan" },
+  "optionsSaved": { "message": "Tersimpan." },
+  "optionsSourceLink": { "message": "Sumber GitHub" }
+}

@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Edytuj w PhotoDew" },
+  "extDescription": { "message": "Kliknij prawym przyciskiem dowolny obraz, aby edytować go lokalnie w PhotoDew — w 100% w przeglądarce, bez wysyłania na serwer." },
+  "menuEditImage": { "message": "Edytuj w PhotoDew" },
+  "menuCaptureTab": { "message": "Przechwyć widoczną stronę do PhotoDew" },
+  "popupBadge": { "message": "0 B wysyłania" },
+  "popupDesc": { "message": "Kliknij prawym przyciskiem dowolny obraz na stronie internetowej i wybierz Edytuj w PhotoDew. Obrazy pozostają w 100% w Twojej przeglądarce." },
+  "popupCaptureBtn": { "message": "Przechwyć widoczną stronę i edytuj" },
+  "popupOpenBtn": { "message": "Otwórz PhotoDew" },
+  "popupSettingsBtn": { "message": "Ustawienia" },
+  "optionsTitle": { "message": "Rozszerzenie PhotoDew" },
+  "optionsBadge": { "message": "Open Source · MIT" },
+  "optionsDesc": { "message": "Wybierz środowisko PhotoDew otwierane po kliknięciu obrazu prawym przyciskiem myszy." },
+  "optionsEnvLabel": { "message": "Środowisko docelowe" },
+  "optionsEnvProd": { "message": "Produkcyjne (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Zapisz" },
+  "optionsSaved": { "message": "Zapisano." },
+  "optionsSourceLink": { "message": "Kod źródłowy GitHub" }
+}

@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "ویرایش با PhotoDew" },
+  "extDescription": { "message": "روی هر تصویری راست‌کلیک کنید تا آن را به‌صورت محلی در PhotoDew ویرایش کنید — ۱۰۰٪ در مرورگر و بدون بارگذاری روی سرور." },
+  "menuEditImage": { "message": "ویرایش با PhotoDew" },
+  "menuCaptureTab": { "message": "ثبت بخش قابل‌مشاهده صفحه در PhotoDew" },
+  "popupBadge": { "message": "۰ بایت بارگذاری" },
+  "popupDesc": { "message": "روی هر تصویری در هر صفحه وب راست‌کلیک کنید و گزینه ویرایش با PhotoDew را انتخاب کنید. تصاویر ۱۰۰٪ در مرورگر شما می‌مانند." },
+  "popupCaptureBtn": { "message": "ثبت صفحه قابل‌مشاهده و ویرایش" },
+  "popupOpenBtn": { "message": "باز کردن PhotoDew" },
+  "popupSettingsBtn": { "message": "تنظیمات" },
+  "optionsTitle": { "message": "افزونه PhotoDew" },
+  "optionsBadge": { "message": "متن‌باز · MIT" },
+  "optionsDesc": { "message": "انتخاب کنید هنگام راست‌کلیک روی تصویر کدام محیط PhotoDew باز شود." },
+  "optionsEnvLabel": { "message": "محیط مقصد" },
+  "optionsEnvProd": { "message": "نسخه اصلی (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "نسخه آزمایشی (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "ذخیره" },
+  "optionsSaved": { "message": "ذخیره شد." },
+  "optionsSourceLink": { "message": "کد منبع در GitHub" }
+}

@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Upraviť v PhotoDew" },
+  "extDescription": { "message": "Kliknite pravým tlačidlom na ľubovoľný obrázok a upravte ho lokálne v PhotoDew — 100 % v prehliadači, bez nahrávania na server." },
+  "menuEditImage": { "message": "Upraviť v PhotoDew" },
+  "menuCaptureTab": { "message": "Zachytiť viditeľnú stránku do PhotoDew" },
+  "popupBadge": { "message": "0 B nahraté" },
+  "popupDesc": { "message": "Kliknite pravým tlačidlom na ľubovoľný obrázok na webovej stránke a zvoľte Upraviť v PhotoDew. Obrázky zostávajú na 100 % vo vašom prehliadači." },
+  "popupCaptureBtn": { "message": "Zachytiť viditeľnú stránku a upraviť" },
+  "popupOpenBtn": { "message": "Otvoriť PhotoDew" },
+  "popupSettingsBtn": { "message": "Nastavenia" },
+  "optionsTitle": { "message": "Rozšírenie PhotoDew" },
+  "optionsBadge": { "message": "Open Source · MIT" },
+  "optionsDesc": { "message": "Vyberte, ktoré prostredie PhotoDew sa otvorí po kliknutí pravým tlačidlom na obrázok." },
+  "optionsEnvLabel": { "message": "Cieľové prostredie" },
+  "optionsEnvProd": { "message": "Produkčné (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Uložiť" },
+  "optionsSaved": { "message": "Uložené." },
+  "optionsSourceLink": { "message": "Zdrojový kód na GitHub" }
+}

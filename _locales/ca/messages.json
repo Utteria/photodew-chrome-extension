@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Edita amb PhotoDew" },
+  "extDescription": { "message": "Fes clic dret a qualsevol imatge per editar-la localment a PhotoDew — 100% al navegador, sense cap pujada al servidor." },
+  "menuEditImage": { "message": "Edita amb PhotoDew" },
+  "menuCaptureTab": { "message": "Captura la pàgina visible a PhotoDew" },
+  "popupBadge": { "message": "0 B pujats" },
+  "popupDesc": { "message": "Fes clic dret a qualsevol imatge d’una pàgina web i tria Edita amb PhotoDew. Les imatges romanen al 100% al teu navegador." },
+  "popupCaptureBtn": { "message": "Captura la pàgina visible i edita" },
+  "popupOpenBtn": { "message": "Obre PhotoDew" },
+  "popupSettingsBtn": { "message": "Configuració" },
+  "optionsTitle": { "message": "Extensió de PhotoDew" },
+  "optionsBadge": { "message": "Codi obert · MIT" },
+  "optionsDesc": { "message": "Tria quin entorn de PhotoDew s’obre quan fas clic dret sobre una imatge." },
+  "optionsEnvLabel": { "message": "Entorn de destinació" },
+  "optionsEnvProd": { "message": "Producció (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Desa" },
+  "optionsSaved": { "message": "Desat." },
+  "optionsSourceLink": { "message": "Codi font a GitHub" }
+}

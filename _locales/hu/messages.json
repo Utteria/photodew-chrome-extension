@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Szerkesztés PhotoDew-val" },
+  "extDescription": { "message": "Kattintson jobb gombbal bármely képre a helyi szerkesztéshez a PhotoDew-ban — 100%-ban a böngészőben, szerverre töltés nélkül." },
+  "menuEditImage": { "message": "Szerkesztés PhotoDew-val" },
+  "menuCaptureTab": { "message": "Látható oldal rögzítése PhotoDew-ba" },
+  "popupBadge": { "message": "0 B feltöltés" },
+  "popupDesc": { "message": "Kattintson jobb gombbal bármely weboldal képére, és válassza a Szerkesztés PhotoDew-val lehetőséget. A képek 100%-ban a böngészőjében maradnak." },
+  "popupCaptureBtn": { "message": "Látható oldal rögzítése és szerkesztése" },
+  "popupOpenBtn": { "message": "PhotoDew megnyitása" },
+  "popupSettingsBtn": { "message": "Beállítások" },
+  "optionsTitle": { "message": "PhotoDew bővítmény" },
+  "optionsBadge": { "message": "Nyílt forráskódú · MIT" },
+  "optionsDesc": { "message": "Válassza ki, melyik PhotoDew környezet nyíljon meg, amikor jobb gombbal egy képre kattint." },
+  "optionsEnvLabel": { "message": "Célkörnyezet" },
+  "optionsEnvProd": { "message": "Éles (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Béta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Mentés" },
+  "optionsSaved": { "message": "Mentve." },
+  "optionsSourceLink": { "message": "GitHub forráskód" }
+}

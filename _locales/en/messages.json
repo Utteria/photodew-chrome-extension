@@ -2,5 +2,19 @@
   "extName": { "message": "Edit with PhotoDew" },
   "extDescription": { "message": "Right-click any image to edit it locally in PhotoDew — 100% in-browser, zero server upload." },
   "menuEditImage": { "message": "Edit with PhotoDew" },
-  "menuCaptureTab": { "message": "Capture visible page to PhotoDew" }
+  "menuCaptureTab": { "message": "Capture visible page to PhotoDew" },
+  "popupBadge": { "message": "0 B Upload" },
+  "popupDesc": { "message": "Right-click any image on any webpage and choose Edit with PhotoDew. Images stay 100% in your browser." },
+  "popupCaptureBtn": { "message": "Capture visible page & edit" },
+  "popupOpenBtn": { "message": "Open PhotoDew" },
+  "popupSettingsBtn": { "message": "Settings" },
+  "optionsTitle": { "message": "PhotoDew Extension" },
+  "optionsBadge": { "message": "Open Source · MIT" },
+  "optionsDesc": { "message": "Choose which PhotoDew environment opens when you right-click an image." },
+  "optionsEnvLabel": { "message": "Target environment" },
+  "optionsEnvProd": { "message": "Production (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Save" },
+  "optionsSaved": { "message": "Saved." },
+  "optionsSourceLink": { "message": "GitHub Source" }
 }

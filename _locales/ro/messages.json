@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Editează cu PhotoDew" },
+  "extDescription": { "message": "Fă clic dreapta pe orice imagine pentru a o edita local în PhotoDew — 100% în browser, fără încărcare pe server." },
+  "menuEditImage": { "message": "Editează cu PhotoDew" },
+  "menuCaptureTab": { "message": "Capturează pagina vizibilă în PhotoDew" },
+  "popupBadge": { "message": "0 B încărcat" },
+  "popupDesc": { "message": "Fă clic dreapta pe orice imagine de pe o pagină web și alege Editează cu PhotoDew. Imaginile rămân 100% în browserul tău." },
+  "popupCaptureBtn": { "message": "Capturează pagina vizibilă și editează" },
+  "popupOpenBtn": { "message": "Deschide PhotoDew" },
+  "popupSettingsBtn": { "message": "Setări" },
+  "optionsTitle": { "message": "Extensia PhotoDew" },
+  "optionsBadge": { "message": "Open Source · MIT" },
+  "optionsDesc": { "message": "Alege ce mediu PhotoDew se deschide când faci clic dreapta pe o imagine." },
+  "optionsEnvLabel": { "message": "Mediu țintă" },
+  "optionsEnvProd": { "message": "Producție (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Salvează" },
+  "optionsSaved": { "message": "Salvat." },
+  "optionsSourceLink": { "message": "Sursă GitHub" }
+}

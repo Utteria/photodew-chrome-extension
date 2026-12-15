@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Chỉnh sửa bằng PhotoDew" },
+  "extDescription": { "message": "Nhấp chuột phải vào bất kỳ hình ảnh nào để chỉnh sửa cục bộ trong PhotoDew — 100% trên trình duyệt, không tải lên máy chủ." },
+  "menuEditImage": { "message": "Chỉnh sửa bằng PhotoDew" },
+  "menuCaptureTab": { "message": "Chụp phần trang hiển thị vào PhotoDew" },
+  "popupBadge": { "message": "Tải lên 0 B" },
+  "popupDesc": { "message": "Nhấp chuột phải vào bất kỳ hình ảnh nào trên trang web và chọn Chỉnh sửa bằng PhotoDew. Hình ảnh luôn ở lại 100% trong trình duyệt của bạn." },
+  "popupCaptureBtn": { "message": "Chụp phần trang hiển thị & chỉnh sửa" },
+  "popupOpenBtn": { "message": "Mở PhotoDew" },
+  "popupSettingsBtn": { "message": "Cài đặt" },
+  "optionsTitle": { "message": "Tiện ích mở rộng PhotoDew" },
+  "optionsBadge": { "message": "Mã nguồn mở · MIT" },
+  "optionsDesc": { "message": "Chọn môi trường PhotoDew sẽ mở khi bạn nhấp chuột phải vào hình ảnh." },
+  "optionsEnvLabel": { "message": "Môi trường đích" },
+  "optionsEnvProd": { "message": "Chính thức (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Thử nghiệm (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Lưu" },
+  "optionsSaved": { "message": "Đã lưu." },
+  "optionsSourceLink": { "message": "Mã nguồn GitHub" }
+}

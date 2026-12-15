@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Mit PhotoDew bearbeiten" },
+  "extDescription": { "message": "Klicken Sie mit der rechten Maustaste auf ein Bild, um es lokal in PhotoDew zu bearbeiten – 100 % im Browser, ohne Server-Upload." },
+  "menuEditImage": { "message": "Mit PhotoDew bearbeiten" },
+  "menuCaptureTab": { "message": "Sichtbare Seite an PhotoDew senden" },
+  "popupBadge": { "message": "0 B Upload" },
+  "popupDesc": { "message": "Klicken Sie auf einer beliebigen Webseite mit der rechten Maustaste auf ein Bild und wählen Sie „Mit PhotoDew bearbeiten“. Bilder bleiben zu 100 % in Ihrem Browser." },
+  "popupCaptureBtn": { "message": "Sichtbare Seite aufnehmen & bearbeiten" },
+  "popupOpenBtn": { "message": "PhotoDew öffnen" },
+  "popupSettingsBtn": { "message": "Einstellungen" },
+  "optionsTitle": { "message": "PhotoDew-Erweiterung" },
+  "optionsBadge": { "message": "Open Source · MIT" },
+  "optionsDesc": { "message": "Wählen Sie aus, welche PhotoDew-Umgebung beim Rechtsklick auf ein Bild geöffnet wird." },
+  "optionsEnvLabel": { "message": "Zielumgebung" },
+  "optionsEnvProd": { "message": "Produktiv (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Speichern" },
+  "optionsSaved": { "message": "Gespeichert." },
+  "optionsSourceLink": { "message": "GitHub-Quellcode" }
+}

@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Редактирай с PhotoDew" },
+  "extDescription": { "message": "Щракнете с десния бутон върху всяко изображение, за да го редактирате локално в PhotoDew — 100% в браузъра, без качване на сървър." },
+  "menuEditImage": { "message": "Редактирай с PhotoDew" },
+  "menuCaptureTab": { "message": "Заснеми видимата страница в PhotoDew" },
+  "popupBadge": { "message": "0 B качване" },
+  "popupDesc": { "message": "Щракнете с десния бутон върху изображение в уебстраница и изберете Редактирай с PhotoDew. Изображенията остават 100% във вашия браузър." },
+  "popupCaptureBtn": { "message": "Заснеми видимата страница и редактирай" },
+  "popupOpenBtn": { "message": "Отвори PhotoDew" },
+  "popupSettingsBtn": { "message": "Настройки" },
+  "optionsTitle": { "message": "Разширение PhotoDew" },
+  "optionsBadge": { "message": "Отворен код · MIT" },
+  "optionsDesc": { "message": "Изберете коя среда на PhotoDew да се отваря при щракване с десния бутон върху изображение." },
+  "optionsEnvLabel": { "message": "Целева среда" },
+  "optionsEnvProd": { "message": "Продукционна (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Бета (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Запази" },
+  "optionsSaved": { "message": "Запазено." },
+  "optionsSourceLink": { "message": "Изходен код в GitHub" }
+}

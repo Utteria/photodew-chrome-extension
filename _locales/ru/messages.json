@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Редактировать в PhotoDew" },
+  "extDescription": { "message": "Нажмите правой кнопкой мыши на любое изображение, чтобы редактировать его локально в PhotoDew — 100% в браузере, без загрузки на сервер." },
+  "menuEditImage": { "message": "Редактировать в PhotoDew" },
+  "menuCaptureTab": { "message": "Сделать снимок видимой области в PhotoDew" },
+  "popupBadge": { "message": "0 Б загрузки" },
+  "popupDesc": { "message": "Нажмите правой кнопкой мыши на любое изображение на веб-странице и выберите «Редактировать в PhotoDew». Изображения на 100% остаются в вашем браузере." },
+  "popupCaptureBtn": { "message": "Снять видимую область и редактировать" },
+  "popupOpenBtn": { "message": "Открыть PhotoDew" },
+  "popupSettingsBtn": { "message": "Настройки" },
+  "optionsTitle": { "message": "Расширение PhotoDew" },
+  "optionsBadge": { "message": "Открытый код · MIT" },
+  "optionsDesc": { "message": "Выберите среду PhotoDew, которая будет открываться при нажатии правой кнопкой мыши на изображение." },
+  "optionsEnvLabel": { "message": "Целевая среда" },
+  "optionsEnvProd": { "message": "Основная (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Бета (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Сохранить" },
+  "optionsSaved": { "message": "Сохранено." },
+  "optionsSourceLink": { "message": "Исходный код на GitHub" }
+}

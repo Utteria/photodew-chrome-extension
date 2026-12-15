@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Muokkaa PhotoDew-sovelluksessa" },
+  "extDescription": { "message": "Napsauta mitä tahansa kuvaa hiiren kakkospainikkeella ja muokkaa sitä paikallisesti PhotoDew-sovelluksessa — 100 % selaimessa, ei palvelinlatauksia." },
+  "menuEditImage": { "message": "Muokkaa PhotoDew-sovelluksessa" },
+  "menuCaptureTab": { "message": "Kaappaa näkyvä sivu PhotoDew-sovellukseen" },
+  "popupBadge": { "message": "0 t lähetys" },
+  "popupDesc": { "message": "Napsauta minkä tahansa verkkosivun kuvaa hiiren kakkospainikkeella ja valitse Muokkaa PhotoDew-sovelluksessa. Kuvat pysyvät 100 % selaimessasi." },
+  "popupCaptureBtn": { "message": "Kaappaa näkyvä sivu ja muokkaa" },
+  "popupOpenBtn": { "message": "Avaa PhotoDew" },
+  "popupSettingsBtn": { "message": "Asetukset" },
+  "optionsTitle": { "message": "PhotoDew-laajennus" },
+  "optionsBadge": { "message": "Avoin lähdekoodi · MIT" },
+  "optionsDesc": { "message": "Valitse, mikä PhotoDew-ympäristö avataan, kun napsautat kuvaa hiiren kakkospainikkeella." },
+  "optionsEnvLabel": { "message": "Kohdeympäristö" },
+  "optionsEnvProd": { "message": "Tuotanto (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Tallenna" },
+  "optionsSaved": { "message": "Tallennettu." },
+  "optionsSourceLink": { "message": "GitHub-lähdekoodi" }
+}

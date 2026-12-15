@@ -26,7 +26,8 @@ Instead of sending image URLs through a cloud proxy:
 - `contextMenus`: Adds the "Edit with PhotoDew" right-click menu item on images.
 - `activeTab`: Supports "Capture visible page to PhotoDew" when you explicitly trigger it.
 - `storage`: Stores your preferred target (`photodew.com` / `beta.photodew.com`) and temporary one-time image handoffs in session storage.
-- `host_permissions`: Scoped strictly to `photodew.com`, `beta.photodew.com`, and `localhost`.
+- `host_permissions`: Scoped strictly to `https://photodew.com/*`, `https://www.photodew.com/*`, and `https://beta.photodew.com/*`.
+- **100% 36-Locale i18n**: Full translations across all 36 PhotoDew locales in `_locales/`.
 
 ## License
 

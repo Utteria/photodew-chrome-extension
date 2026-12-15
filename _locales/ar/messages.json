@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "التعديل باستخدام PhotoDew" },
+  "extDescription": { "message": "انقر بزر الفأرة الأيمن على أي صورة لتعديلها محليًا في PhotoDew — 100% داخل المتصفح دون أي رفع إلى الخادم." },
+  "menuEditImage": { "message": "التعديل باستخدام PhotoDew" },
+  "menuCaptureTab": { "message": "التقاط الجزء المرئي من الصفحة إلى PhotoDew" },
+  "popupBadge": { "message": "0 بايت رفع" },
+  "popupDesc": { "message": "انقر بزر الفأرة الأيمن على أي صورة في أي صفحة ويب واختر التعديل باستخدام PhotoDew. تبقى الصور 100% داخل متصفحك." },
+  "popupCaptureBtn": { "message": "التقاط الصفحة المرئية وتعديلها" },
+  "popupOpenBtn": { "message": "فتح PhotoDew" },
+  "popupSettingsBtn": { "message": "الإعدادات" },
+  "optionsTitle": { "message": "إضافة PhotoDew" },
+  "optionsBadge": { "message": "مفتوح المصدر · MIT" },
+  "optionsDesc": { "message": "اختر بيئة PhotoDew التي تُفتح عند النقر بزر الفأرة الأيمن على صورة." },
+  "optionsEnvLabel": { "message": "البيئة المستهدفة" },
+  "optionsEnvProd": { "message": "الإنتاج (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "التجريبية (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "حفظ" },
+  "optionsSaved": { "message": "تم الحفظ." },
+  "optionsSourceLink": { "message": "الكود المصدري على GitHub" }
+}

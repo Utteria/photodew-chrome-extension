@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Rediger med PhotoDew" },
+  "extDescription": { "message": "Højreklik på et hvilket som helst billede for at redigere det lokalt i PhotoDew — 100 % i browseren, ingen serverupload." },
+  "menuEditImage": { "message": "Rediger med PhotoDew" },
+  "menuCaptureTab": { "message": "Tag skærmbillede af synlig side til PhotoDew" },
+  "popupBadge": { "message": "0 B upload" },
+  "popupDesc": { "message": "Højreklik på et billede på en hvilken som helst webside, og vælg Rediger med PhotoDew. Billeder forbliver 100 % i din browser." },
+  "popupCaptureBtn": { "message": "Optag synlig side og rediger" },
+  "popupOpenBtn": { "message": "Åbn PhotoDew" },
+  "popupSettingsBtn": { "message": "Indstillinger" },
+  "optionsTitle": { "message": "PhotoDew-udvidelse" },
+  "optionsBadge": { "message": "Open Source · MIT" },
+  "optionsDesc": { "message": "Vælg hvilket PhotoDew-miljø der åbnes, når du højreklikker på et billede." },
+  "optionsEnvLabel": { "message": "Målmiljø" },
+  "optionsEnvProd": { "message": "Produktion (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Gem" },
+  "optionsSaved": { "message": "Gemt." },
+  "optionsSourceLink": { "message": "GitHub-kildekode" }
+}

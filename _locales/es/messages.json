@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Editar con PhotoDew" },
+  "extDescription": { "message": "Haz clic derecho en cualquier imagen para editarla localmente en PhotoDew: 100 % en el navegador y sin subir nada al servidor." },
+  "menuEditImage": { "message": "Editar con PhotoDew" },
+  "menuCaptureTab": { "message": "Capturar página visible en PhotoDew" },
+  "popupBadge": { "message": "0 B subidos" },
+  "popupDesc": { "message": "Haz clic derecho en cualquier imagen de una página web y elige Editar con PhotoDew. Las imágenes permanecen 100 % en tu navegador." },
+  "popupCaptureBtn": { "message": "Capturar página visible y editar" },
+  "popupOpenBtn": { "message": "Abrir PhotoDew" },
+  "popupSettingsBtn": { "message": "Configuración" },
+  "optionsTitle": { "message": "Extensión de PhotoDew" },
+  "optionsBadge": { "message": "Código abierto · MIT" },
+  "optionsDesc": { "message": "Elige qué entorno de PhotoDew se abre al hacer clic derecho en una imagen." },
+  "optionsEnvLabel": { "message": "Entorno de destino" },
+  "optionsEnvProd": { "message": "Producción (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Guardar" },
+  "optionsSaved": { "message": "Guardado." },
+  "optionsSourceLink": { "message": "Código en GitHub" }
+}

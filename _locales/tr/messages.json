@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "PhotoDew ile Düzenle" },
+  "extDescription": { "message": "Herhangi bir görsele sağ tıklayıp PhotoDew içinde yerel olarak düzenleyin — %100 tarayıcıda, sunucuya yükleme yok." },
+  "menuEditImage": { "message": "PhotoDew ile Düzenle" },
+  "menuCaptureTab": { "message": "Görünür sayfayı PhotoDew’a yakala" },
+  "popupBadge": { "message": "0 B Yükleme" },
+  "popupDesc": { "message": "Herhangi bir web sayfasındaki bir görsele sağ tıklayın ve PhotoDew ile Düzenle seçeneğini seçin. Görseller %100 tarayıcınızda kalır." },
+  "popupCaptureBtn": { "message": "Görünür sayfayı yakala ve düzenle" },
+  "popupOpenBtn": { "message": "PhotoDew’u Aç" },
+  "popupSettingsBtn": { "message": "Ayarlar" },
+  "optionsTitle": { "message": "PhotoDew Uzantısı" },
+  "optionsBadge": { "message": "Açık Kaynak · MIT" },
+  "optionsDesc": { "message": "Bir görsele sağ tıkladığınızda hangi PhotoDew ortamının açılacağını seçin." },
+  "optionsEnvLabel": { "message": "Hedef ortam" },
+  "optionsEnvProd": { "message": "Üretim (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Kaydet" },
+  "optionsSaved": { "message": "Kaydedildi." },
+  "optionsSourceLink": { "message": "GitHub Kaynağı" }
+}

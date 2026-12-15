@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Uredi u PhotoDewu" },
+  "extDescription": { "message": "Desnim klikom na bilo koju sliku uredite je lokalno u PhotoDewu — 100 % u pregledniku, bez prijenosa na poslužitelj." },
+  "menuEditImage": { "message": "Uredi u PhotoDewu" },
+  "menuCaptureTab": { "message": "Snimi vidljivu stranicu u PhotoDew" },
+  "popupBadge": { "message": "0 B prijenosa" },
+  "popupDesc": { "message": "Desnim klikom kliknite na bilo koju sliku na web-stranici i odaberite Uredi u PhotoDewu. Slike 100 % ostaju u vašem pregledniku." },
+  "popupCaptureBtn": { "message": "Snimi vidljivu stranicu i uredi" },
+  "popupOpenBtn": { "message": "Otvori PhotoDew" },
+  "popupSettingsBtn": { "message": "Postavke" },
+  "optionsTitle": { "message": "PhotoDew proširenje" },
+  "optionsBadge": { "message": "Otvoreni kod · MIT" },
+  "optionsDesc": { "message": "Odaberite koje se PhotoDew okruženje otvara kada desnim klikom kliknete na sliku." },
+  "optionsEnvLabel": { "message": "Ciljno okruženje" },
+  "optionsEnvProd": { "message": "Produkcija (https://photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsSaveBtn": { "message": "Spremi" },
+  "optionsSaved": { "message": "Spremljeno." },
+  "optionsSourceLink": { "message": "GitHub izvorni kod" }
+}
