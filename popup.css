@@ -1,0 +1,28 @@
+/* Popup-specific error banner & button states */
+.pd-error {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(217, 48, 37, 0.45);
+  background: rgba(217, 48, 37, 0.1);
+  color: #B3261E;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.pd-error[hidden] {
+  display: none;
+}
+
+.pd-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+@media (prefers-color-scheme: dark) {
+  .pd-error {
+    border-color: rgba(242, 139, 130, 0.45);
+    background: rgba(242, 139, 130, 0.14);
+    color: #F6AEA9;
+  }
+}

@@ -13,8 +13,14 @@
   "optionsDesc": { "message": "Tria quin entorn de PhotoDew s’obre quan fas clic dret sobre una imatge." },
   "optionsEnvLabel": { "message": "Entorn de destinació" },
   "optionsEnvProd": { "message": "Producció (https://photodew.com)" },
-  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsEnvBeta": { "message": "Versió beta (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "Desa" },
   "optionsSaved": { "message": "Desat." },
-  "optionsSourceLink": { "message": "Codi font a GitHub" }
+  "optionsSourceLink": { "message": "Codi font a GitHub" },
+  "errorImageTainted": { "message": "Aquesta imatge està protegida per les regles d'origen creuat del lloc i no es pot capturar localment. Desa-la al dispositiu i obre-la a PhotoDew." },
+  "errorImageTooLarge": { "message": "La imatge supera el límit local de transferència del navegador (8 MB). Desa-la al dispositiu i obre-la directament a PhotoDew." },
+  "errorCaptureRestricted": { "message": "Chrome restringeix la captura d’aquesta pàgina (com ara chrome:// o pàgines de la botiga). Torna-ho a provar en una pàgina web normal." },
+  "errorCaptureFailed": { "message": "No s'ha pogut capturar la imatge localment. Torna-ho a provar." },
+  "handoffErrorTimeout": { "message": "PhotoDew ha trigat massa a rebre la imatge. Torna-ho a provar." },
+  "handoffErrorExpired": { "message": "La transferència local de la imatge ha caducat o no està disponible. Torna a seleccionar Edita amb PhotoDew." }
 }

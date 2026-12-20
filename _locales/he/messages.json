@@ -16,5 +16,11 @@
   "optionsEnvBeta": { "message": "בטא (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "שמירה" },
   "optionsSaved": { "message": "נשמר." },
-  "optionsSourceLink": { "message": "קוד מקור ב-GitHub" }
+  "optionsSourceLink": { "message": "קוד מקור ב-GitHub" },
+  "errorImageTainted": { "message": "תמונה זו מוגנת על ידי כללי מקור-צולב של האתר ולא ניתן ללכוד אותה מקומית. שמור אותה במכשיר ופתח אותה ב-PhotoDew." },
+  "errorImageTooLarge": { "message": "התמונה חורגת ממגבלת ההעברה המקומית של הדפדפן (8 MB). שמור אותה במכשיר ופתח אותה ישירות ב-PhotoDew." },
+  "errorCaptureRestricted": { "message": "Chrome מגביל לכידה של דף זה (כגון דפי chrome:// או חנות התוספים). נסה שוב בדף אינטרנט רגיל." },
+  "errorCaptureFailed": { "message": "לא ניתן ללכוד את התמונה מקומית. אנא נסה שוב." },
+  "handoffErrorTimeout": { "message": "PhotoDew התעכב יותר מדי בקבלת התמונה. אנא נסה שוב." },
+  "handoffErrorExpired": { "message": "ההעברה המקומית של התמונה פגה או אינה זמינה. הפעל שוב עריכה ב-PhotoDew." }
 }

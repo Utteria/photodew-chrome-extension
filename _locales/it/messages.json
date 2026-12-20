@@ -9,12 +9,18 @@
   "popupOpenBtn": { "message": "Apri PhotoDew" },
   "popupSettingsBtn": { "message": "Impostazioni" },
   "optionsTitle": { "message": "Estensione PhotoDew" },
-  "optionsBadge": { "message": "Open Source · MIT" },
+  "optionsBadge": { "message": "Codice aperto · MIT" },
   "optionsDesc": { "message": "Scegli quale ambiente PhotoDew aprire quando fai clic destro su un’immagine." },
   "optionsEnvLabel": { "message": "Ambiente di destinazione" },
   "optionsEnvProd": { "message": "Produzione (https://photodew.com)" },
-  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsEnvBeta": { "message": "Versione beta (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "Salva" },
   "optionsSaved": { "message": "Salvato." },
-  "optionsSourceLink": { "message": "Codice su GitHub" }
+  "optionsSourceLink": { "message": "Codice su GitHub" },
+  "errorImageTainted": { "message": "Questa immagine è protetta dalle regole cross-origin del sito e non può essere acquisita localmente. Salvala sul dispositivo e aprila in PhotoDew." },
+  "errorImageTooLarge": { "message": "L'immagine supera il limite locale di trasferimento del browser (8 MB). Salvala sul dispositivo e aprila direttamente in PhotoDew." },
+  "errorCaptureRestricted": { "message": "Chrome limita la cattura di questa pagina (come chrome:// o le pagine dello store). Riprova su una normale pagina web." },
+  "errorCaptureFailed": { "message": "Impossibile acquisire l'immagine localmente. Riprova." },
+  "handoffErrorTimeout": { "message": "PhotoDew ha impiegato troppo tempo a ricevere l'immagine. Riprova." },
+  "handoffErrorExpired": { "message": "Il trasferimento locale dell'immagine è scaduto o non è disponibile. Seleziona di nuovo Modifica con PhotoDew." }
 }

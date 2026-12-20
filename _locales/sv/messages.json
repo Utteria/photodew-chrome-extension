@@ -13,8 +13,14 @@
   "optionsDesc": { "message": "Välj vilken PhotoDew-miljö som öppnas när du högerklickar på en bild." },
   "optionsEnvLabel": { "message": "Målmiljö" },
   "optionsEnvProd": { "message": "Produktion (https://photodew.com)" },
-  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsEnvBeta": { "message": "Betaversion (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "Spara" },
   "optionsSaved": { "message": "Sparat." },
-  "optionsSourceLink": { "message": "GitHub-källkod" }
+  "optionsSourceLink": { "message": "GitHub-källkod" },
+  "errorImageTainted": { "message": "Bilden skyddas av webbplatsens regler för korsande ursprung och kan inte hämtas lokalt. Spara den på din enhet och öppna den i PhotoDew i stället." },
+  "errorImageTooLarge": { "message": "Bilden överskrider webbläsarens lokala överföringsgräns (8 MB). Spara den på din enhet och öppna den direkt i PhotoDew." },
+  "errorCaptureRestricted": { "message": "Chrome begränsar skärmbilder på den här sidan (t.ex. chrome://- eller butikssidor). Försök igen på en vanlig webbsida." },
+  "errorCaptureFailed": { "message": "Det gick inte att hämta bilden lokalt. Försök igen." },
+  "handoffErrorTimeout": { "message": "PhotoDew tog för lång tid på sig att ta emot bilden. Försök igen." },
+  "handoffErrorExpired": { "message": "Den lokala bildöverföringen har löpt ut eller är otillgänglig. Välj Redigera med PhotoDew igen." }
 }

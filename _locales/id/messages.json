@@ -13,8 +13,14 @@
   "optionsDesc": { "message": "Pilih lingkungan PhotoDew yang akan dibuka saat Anda mengklik kanan gambar." },
   "optionsEnvLabel": { "message": "Lingkungan target" },
   "optionsEnvProd": { "message": "Produksi (https://photodew.com)" },
-  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsEnvBeta": { "message": "Versi Beta (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "Simpan" },
   "optionsSaved": { "message": "Tersimpan." },
-  "optionsSourceLink": { "message": "Sumber GitHub" }
+  "optionsSourceLink": { "message": "Sumber GitHub" },
+  "errorImageTainted": { "message": "Gambar ini dilindungi aturan lintas asal situs dan tidak dapat diambil secara lokal. Simpan ke perangkat Anda lalu buka di PhotoDew." },
+  "errorImageTooLarge": { "message": "Gambar melebihi batas transfer lokal browser (8 MB). Simpan ke perangkat Anda lalu buka langsung di PhotoDew." },
+  "errorCaptureRestricted": { "message": "Chrome membatasi tangkapan layar pada halaman ini (seperti halaman chrome:// atau toko). Coba lagi di halaman web biasa." },
+  "errorCaptureFailed": { "message": "Gagal mengambil gambar secara lokal. Silakan coba lagi." },
+  "handoffErrorTimeout": { "message": "PhotoDew terlalu lama menerima gambar. Silakan coba lagi." },
+  "handoffErrorExpired": { "message": "Transfer gambar lokal kedaluwarsa atau tidak tersedia. Jalankan Edit dengan PhotoDew lagi." }
 }

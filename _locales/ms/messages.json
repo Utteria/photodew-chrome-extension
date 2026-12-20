@@ -13,8 +13,14 @@
   "optionsDesc": { "message": "Pilih persekitaran PhotoDew yang dibuka apabila anda mengklik kanan imej." },
   "optionsEnvLabel": { "message": "Persekitaran sasaran" },
   "optionsEnvProd": { "message": "Pengeluaran (https://photodew.com)" },
-  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsEnvBeta": { "message": "Versi Beta (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "Simpan" },
   "optionsSaved": { "message": "Disimpan." },
-  "optionsSourceLink": { "message": "Sumber GitHub" }
+  "optionsSourceLink": { "message": "Sumber GitHub" },
+  "errorImageTainted": { "message": "Imej ini dilindungi oleh peraturan rentas asal laman web dan tidak dapat dirakam secara setempat. Simpan ke peranti anda dan buka dalam PhotoDew." },
+  "errorImageTooLarge": { "message": "Imej melebihi had serahan setempat pelayar (8 MB). Simpan ke peranti anda dan buka terus dalam PhotoDew." },
+  "errorCaptureRestricted": { "message": "Chrome menyekat tangkapan halaman ini (seperti halaman chrome:// atau kedai). Cuba lagi pada halaman web biasa." },
+  "errorCaptureFailed": { "message": "Tidak dapat merakam imej secara setempat. Sila cuba lagi." },
+  "handoffErrorTimeout": { "message": "PhotoDew mengambil masa terlalu lama untuk menerima imej. Sila cuba lagi." },
+  "handoffErrorExpired": { "message": "Serahan imej setempat telah tamat tempoh atau tidak tersedia. Sila pilih Edit dengan PhotoDew semula." }
 }

@@ -16,5 +16,11 @@
   "optionsEnvBeta": { "message": "نسخه آزمایشی (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "ذخیره" },
   "optionsSaved": { "message": "ذخیره شد." },
-  "optionsSourceLink": { "message": "کد منبع در GitHub" }
+  "optionsSourceLink": { "message": "کد منبع در GitHub" },
+  "errorImageTainted": { "message": "این تصویر توسط قوانین مبدا متقاطع سایت محافظت می‌شود و امکان دریافت محلی آن وجود ندارد. آن را روی دستگاه ذخیره کرده و در PhotoDew باز کنید." },
+  "errorImageTooLarge": { "message": "حجم تصویر از محدودیت انتقال محلی مرورگر (۸ مگابایت) بیشتر است. آن را روی دستگاه ذخیره کرده و مستقیماً در PhotoDew باز کنید." },
+  "errorCaptureRestricted": { "message": "کروم عکس‌برداری از این صفحه را محدود کرده است (مانند صفحات chrome:// یا فروشگاه). در یک صفحه وب عادی دوباره تلاش کنید." },
+  "errorCaptureFailed": { "message": "امکان دریافت محلی تصویر وجود نداشت. لطفاً دوباره تلاش کنید." },
+  "handoffErrorTimeout": { "message": "دریافت تصویر توسط PhotoDew بیش از حد طول کشید. لطفاً دوباره تلاش کنید." },
+  "handoffErrorExpired": { "message": "انتقال محلی تصویر منقضی شده یا در دسترس نیست. لطفاً دوباره گزینه ویرایش با PhotoDew را انتخاب کنید." }
 }

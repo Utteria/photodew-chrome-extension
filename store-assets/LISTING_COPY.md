@@ -1,4 +1,4 @@
-# Chrome Web Store Listing Copy — PhotoDew
+# Chrome Web Store Listing Copy — PhotoDew (v0.2.0)
 
 Ready-to-paste fields for the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole).
 
@@ -13,7 +13,7 @@ Ready-to-paste fields for the [Chrome Web Store Developer Dashboard](https://chr
 - **Short Summary (ZH, <=132 chars)**:
   `右键任意网页图片或一键截取可见区域，0 上传直达 PhotoDew 画布进行专业修图与 PSD 编辑。`
 - **Category**: `Photos` (or `Productivity`)
-- **Language**: `English`, `Chinese (Simplified)`
+- **Language**: `English`, `Chinese (Simplified)` (localized in 36 languages)
 - **Homepage URL**: `https://photodew.com`
 - **Support URL**: `https://github.com/Utteria/photodew-chrome-extension/issues`
 
@@ -22,11 +22,11 @@ Ready-to-paste fields for the [Chrome Web Store Developer Dashboard](https://chr
 Open any image from the web directly in PhotoDew — a 100% local, deterministic, zero-generative-AI browser photo editor.
 
 KEY FEATURES
-• Right-click "Edit with PhotoDew" on any webpage image to hand it straight into the PhotoDew canvas.
-• One-click "Capture visible page" from the toolbar popup or page context menu.
-• Zero-upload local handoff: image bytes move directly inside your browser via chrome.storage.session and window.postMessage — 0 bytes are ever uploaded to external servers.
-• Supports switching between photodew.com (stable) and beta.photodew.com (preview) in Extension Options.
-• 100% open-source (MIT): inspect every line of code at https://github.com/Utteria/photodew-chrome-extension.
+• Right-click "Edit with PhotoDew" on any webpage image to capture it locally inside your browser and open it straight in the PhotoDew canvas — even for login-gated or private images.
+• Click the toolbar popup to capture the visible page, open PhotoDew, or open Extension Settings with clear error feedback if a page cannot be captured.
+• True zero-upload handoff: image bytes stay strictly inside your browser — 0 bytes and 0 image URLs are ever sent to PhotoDew servers.
+• Choose between photodew.com (stable) and beta.photodew.com (preview) in Extension Settings.
+• 100% open-source (MIT) and localized across 36 languages: inspect every line of code at https://github.com/Utteria/photodew-chrome-extension.
 ```
 
 ### Detailed Description (ZH)
@@ -34,11 +34,11 @@ KEY FEATURES
 在任意网页图片上右键点击「使用 PhotoDew 编辑」，或一键截取当前可见页面，直接送入 PhotoDew 浏览器本地图像编辑器。
 
 核心特性
-• 网页图片右键直达：无需先另存到本地再拖拽上传，一键直达画布。
-• 一键截取可见页面：在工具栏弹窗或页面右键菜单中快速截屏并进入编辑。
-• 0 上传本地交接：图片字节全程通过浏览器本地 chrome.storage.session 与 window.postMessage 交接，不经过任何中转服务器。
-• 支持自定义目标域名：可在扩展选项中切换 photodew.com（正式版）或 beta.photodew.com（预览版）。
-• 100% MIT 开源：完整源码公开可审计（https://github.com/Utteria/photodew-chrome-extension）。
+• 网页图片右键直达：在当前页面上下文内本地读取所选图片（支持需登录或内网图片），一键直达画布。
+• 工具栏弹窗便捷操作：一键截取可见页面进入编辑、快速打开 PhotoDew，或进入扩展设置，遇到受限页面或超大图片时提供清晰的本地报错提示。
+• 真 0 上传本地交接：图片字节全程留在浏览器本地，绝不向任何服务器上传图片或转发图片链接。
+• 支持切换目标环境：可在扩展设置中选择 photodew.com（正式版）或 beta.photodew.com（预览版）。
+• 100% MIT 开源，完整覆盖 36 种语言本地化：源码公开可审计（https://github.com/Utteria/photodew-chrome-extension）。
 ```
 
 ---
@@ -46,15 +46,17 @@ KEY FEATURES
 ## 2. Privacy Practices (隐私与权限说明)
 
 - **Single Purpose Description**:
-  `Hands off a user-selected webpage image or visible tab screenshot locally in the browser directly into the PhotoDew web photo editor (photodew.com) without uploading to any server.`
+  `Hands off a user-selected webpage image or visible tab screenshot locally in the browser directly into the PhotoDew web photo editor (photodew.com) without uploading images or URLs to any server.`
 - **`contextMenus` justification**:
-  `Adds "Edit with PhotoDew" and "Capture visible page in PhotoDew" items to the browser right-click context menu.`
+  `Adds "Edit with PhotoDew" (on images) and "Capture visible page to PhotoDew" (on pages) items to the browser right-click menu.`
 - **`activeTab` justification**:
-  `Reads the clicked image or captures the currently visible tab only when the user explicitly triggers the extension.`
+  `Grants temporary, user-initiated access to the currently active tab only when the user clicks "Edit with PhotoDew" or captures the visible page.`
+- **`scripting` justification**:
+  `Executes a one-time script in the active tab only when the user right-clicks an image and chooses "Edit with PhotoDew", allowing the image bytes to be read locally in the page's browser context without requesting broad host_permissions or forwarding URLs to any remote server, and shows a local error notice if the site restricts cross-origin image capture.`
 - **`storage` justification**:
-  `Temporarily stores image bytes in memory-only chrome.storage.session for local tab handoff (immediately deleted after receipt) and saves the user's preferred PhotoDew target URL in chrome.storage.sync.`
-- **`host_permissions` (`photodew.com`, `www.photodew.com`, `beta.photodew.com`) justification**:
-  `Required solely to inject content-handoff.js onto PhotoDew tabs so the local image payload can be delivered directly into the editor canvas.`
+  `Temporarily stores image bytes in memory-only chrome.storage.session for local tab handoff (pruned before writing and deleted immediately after PhotoDew acknowledges receipt) and saves the user's preferred PhotoDew environment in chrome.storage.sync.`
+- **`host_permissions`**:
+  `None requested. Static content-handoff.js is scoped strictly to https://photodew.com/*, https://www.photodew.com/*, and https://beta.photodew.com/* via manifest content_scripts.`
 - **Remote Code**: `No, I am not using remote code.`
 - **Data Usage Certification**: Check **NO** for all data collection categories (extension collects zero user data).
 - **Privacy Policy URL**:

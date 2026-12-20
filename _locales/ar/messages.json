@@ -16,5 +16,11 @@
   "optionsEnvBeta": { "message": "التجريبية (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "حفظ" },
   "optionsSaved": { "message": "تم الحفظ." },
-  "optionsSourceLink": { "message": "الكود المصدري على GitHub" }
+  "optionsSourceLink": { "message": "الكود المصدري على GitHub" },
+  "errorImageTainted": { "message": "هذه الصورة محمية بقواعد المصادر المتعددة للموقع ولا يمكن التقاطها محلياً. احفظها على جهازك ثم افتحها في PhotoDew." },
+  "errorImageTooLarge": { "message": "يتجاوز حجم الصورة حد النقل المحلي في المتصفح (8 ميغابايت). احفظها على جهازك وافتحها مباشرة في PhotoDew." },
+  "errorCaptureRestricted": { "message": "يقيد Chrome التقاط هذه الصفحة (مثل صفحات chrome:// أو المتجر). حاول مرة أخرى على صفحة ويب عادية." },
+  "errorCaptureFailed": { "message": "تعذر التقاط الصورة محلياً. يرجى المحاولة مرة أخرى." },
+  "handoffErrorTimeout": { "message": "استغرق PhotoDew وقتاً طويلاً لاستلام الصورة. يرجى المحاولة مرة أخرى." },
+  "handoffErrorExpired": { "message": "انتهت صلاحية النقل المحلي للصورة أو أنه غير متاح. يرجى اختيار التعديل باستخدام PhotoDew مرة أخرى." }
 }

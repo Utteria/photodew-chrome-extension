@@ -19,6 +19,7 @@ zip -r -X "$ZIP_PATH" \
   background.js \
   content-handoff.js \
   popup.html \
+  popup.css \
   popup.js \
   options.html \
   options.js \

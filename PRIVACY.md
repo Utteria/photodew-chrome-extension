@@ -1,6 +1,6 @@
 # Privacy Policy — PhotoDew Chrome Extension
 
-Last updated: 2026-12-14
+Last updated: 2026-12-20
 
 **PhotoDew Chrome Extension** ("the Extension") is an open-source (MIT) browser companion for [PhotoDew](https://photodew.com). It is designed to operate **100% locally inside your browser with zero data collection and zero cloud uploads**.
 
@@ -12,17 +12,19 @@ Last updated: 2026-12-14
 
 When you explicitly right-click an image and choose **"Edit with PhotoDew"** (or click **"Capture visible page"**):
 
-1. The Extension reads the selected image bytes (or visible tab screenshot) locally in your browser.
-2. The image bytes are temporarily placed in Chrome's in-memory `chrome.storage.session` storage and immediately handed off via `window.postMessage` to a local PhotoDew tab (`https://photodew.com`, `https://www.photodew.com`, or `https://beta.photodew.com`).
-3. Immediately after the PhotoDew tab acknowledges receipt, the temporary session entry is deleted.
-4. **0 bytes** are ever uploaded to PhotoDew servers or any third-party server.
+1. The Extension uses `activeTab` + `scripting` to read the selected image bytes locally inside the active page's browser context (preserving your existing session for private or login-gated images) or captures the visible tab locally.
+2. If a site blocks local capture via strict cross-origin canvas rules, the Extension displays a local error notice and **never** forwards the image URL to PhotoDew servers or any external proxy.
+3. The image bytes are capped below Chrome's 10 MB session storage limit (locally re-encoding oversized images to WebP when needed), placed in Chrome's memory-only `chrome.storage.session` after pruning expired or old entries, and delivered via same-origin `window.postMessage` to a local PhotoDew tab (`https://photodew.com`, `https://www.photodew.com`, or `https://beta.photodew.com`).
+4. The temporary `chrome.storage.session` entry is deleted **only after** the PhotoDew tab confirms receipt (`photodew:open-image-ack`), or automatically pruned after 2 minutes.
+5. **0 bytes** are ever uploaded to PhotoDew servers or any third-party server.
 
 ## 3. Permissions Used
 
-- **`contextMenus`**: Adds the "Edit with PhotoDew" entry to the browser right-click menu on images and pages.
-- **`activeTab`**: Reads the visible tab or clicked image only when you actively invoke the Extension.
-- **`storage`**: Stores your preferred PhotoDew target URL (`photodew.com` or `beta.photodew.com`) in `chrome.storage.sync` and temporarily holds handoff image bytes in memory-only `chrome.storage.session`.
-- **`host_permissions` (`photodew.com`, `www.photodew.com`, `beta.photodew.com`)**: Required solely to inject `content-handoff.js` onto PhotoDew tabs so the local handoff payload can be delivered directly into the editor canvas.
+- **`contextMenus`**: Adds the "Edit with PhotoDew" and "Capture visible page to PhotoDew" entries to the browser right-click menu.
+- **`activeTab`**: Grants temporary access to the current tab only when you explicitly invoke the Extension.
+- **`scripting`**: Runs a one-time page-context script on the active tab only after you click "Edit with PhotoDew" so the clicked image can be captured locally without uploading any URL to a server, and shows a local error notice if capture is blocked.
+- **`storage`**: Stores your preferred PhotoDew environment (`https://photodew.com` or `https://beta.photodew.com`) in `chrome.storage.sync` and temporarily holds handoff image bytes in memory-only `chrome.storage.session`.
+- **No `host_permissions` requested**: The Extension requests zero broad or site-wide `host_permissions`. Its static `content-handoff.js` script runs exclusively on `https://photodew.com/*`, `https://www.photodew.com/*`, and `https://beta.photodew.com/*` to deliver the local handoff payload into the editor canvas.
 
 ## 4. Open Source Verification
 

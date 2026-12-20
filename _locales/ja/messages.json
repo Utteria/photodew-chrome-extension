@@ -16,5 +16,11 @@
   "optionsEnvBeta": { "message": "ベータ版 (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "保存" },
   "optionsSaved": { "message": "保存しました。" },
-  "optionsSourceLink": { "message": "GitHub ソース" }
+  "optionsSourceLink": { "message": "GitHub ソース" },
+  "errorImageTainted": { "message": "この画像はサイトのクロスオリジン制限によりローカル取得できません。端末に保存してから PhotoDew で開いてください。" },
+  "errorImageTooLarge": { "message": "画像がブラウザのローカル受け渡し上限（8 MB）を超えています。端末に保存してから直接 PhotoDew で開いてください。" },
+  "errorCaptureRestricted": { "message": "このページ（chrome:// やストアページなど）は Chrome の制限によりキャプチャできません。通常のウェブページでお試しください。" },
+  "errorCaptureFailed": { "message": "画像をローカルで取得できませんでした。もう一度お試しください。" },
+  "handoffErrorTimeout": { "message": "PhotoDew への画像受け渡しがタイムアウトしました。もう一度お試しください。" },
+  "handoffErrorExpired": { "message": "ローカル画像の受け渡し期限が切れたか利用できません。もう一度「PhotoDew で編集」を実行してください。" }
 }

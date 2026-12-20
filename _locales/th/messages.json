@@ -16,5 +16,11 @@
   "optionsEnvBeta": { "message": "เวอร์ชันเบต้า (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "บันทึก" },
   "optionsSaved": { "message": "บันทึกแล้ว" },
-  "optionsSourceLink": { "message": "ซอร์สโค้ดบน GitHub" }
+  "optionsSourceLink": { "message": "ซอร์สโค้ดบน GitHub" },
+  "errorImageTainted": { "message": "รูปภาพนี้ได้รับการปกป้องด้วยกฎข้ามต้นทางของเว็บไซต์และไม่สามารถจับภาพในเครื่องได้ โปรดบันทึกลงอุปกรณ์แล้วเปิดใน PhotoDew แทน" },
+  "errorImageTooLarge": { "message": "รูปภาพมีขนาดเกินขีดจำกัดการส่งต่อในเบราว์เซอร์ (8 MB) โปรดบันทึกลงอุปกรณ์แล้วเปิดโดยตรงใน PhotoDew" },
+  "errorCaptureRestricted": { "message": "Chrome จำกัดการจับภาพหน้านี้ (เช่น หน้า chrome:// หรือหน้าร้านค้า) โปรดลองอีกครั้งบนหน้าเว็บทั่วไป" },
+  "errorCaptureFailed": { "message": "ไม่สามารถจับภาพในเครื่องได้ โปรดลองอีกครั้ง" },
+  "handoffErrorTimeout": { "message": "PhotoDew ใช้เวลานานเกินไปในการรับรูปภาพ โปรดลองอีกครั้ง" },
+  "handoffErrorExpired": { "message": "การส่งต่อรูปภาพในเครื่องหมดอายุหรือไม่พร้อมใช้งาน โปรดเลือกแก้ไขด้วย PhotoDew อีกครั้ง" }
 }
