@@ -16,5 +16,11 @@
   "optionsEnvBeta": { "message": "बीटा (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "सहेजें" },
   "optionsSaved": { "message": "सहेजा गया।" },
-  "optionsSourceLink": { "message": "GitHub स्रोत" }
+  "optionsSourceLink": { "message": "GitHub स्रोत" },
+  "errorImageTainted": { "message": "यह छवि साइट के क्रॉस-ओरिजिन नियमों से सुरक्षित है और इसे स्थानीय रूप से कैप्चर नहीं किया जा सकता। इसे अपने डिवाइस पर सहेजें और PhotoDew में खोलें।" },
+  "errorImageTooLarge": { "message": "छवि ब्राउज़र की स्थानीय हैंडऑफ़ सीमा (8 MB) से अधिक है। इसे अपने डिवाइस पर सहेजें और सीधे PhotoDew में खोलें।" },
+  "errorCaptureRestricted": { "message": "Chrome इस पृष्ठ (जैसे chrome:// या स्टोर पृष्ठ) को कैप्चर करने से रोकता है। किसी सामान्य वेबपृष्ठ पर पुनः प्रयास करें।" },
+  "errorCaptureFailed": { "message": "छवि को स्थानीय रूप से कैप्चर नहीं किया जा सका। कृपया पुनः प्रयास करें।" },
+  "handoffErrorTimeout": { "message": "PhotoDew को छवि प्राप्त करने में बहुत अधिक समय लगा। कृपया पुनः प्रयास करें।" },
+  "handoffErrorExpired": { "message": "स्थानीय छवि हैंडऑफ़ समाप्त हो गया या उपलब्ध नहीं है। कृपया फिर से PhotoDew से संपादित करें चुनें।" }
 }

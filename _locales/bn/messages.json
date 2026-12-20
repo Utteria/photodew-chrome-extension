@@ -16,5 +16,11 @@
   "optionsEnvBeta": { "message": "বিটা (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "সংরক্ষণ করুন" },
   "optionsSaved": { "message": "সংরক্ষিত হয়েছে।" },
-  "optionsSourceLink": { "message": "GitHub সোর্স" }
+  "optionsSourceLink": { "message": "GitHub সোর্স" },
+  "errorImageTainted": { "message": "এই ছবিটি সাইটের ক্রস-অরিজিন নিয়ম দ্বারা সুরক্ষিত এবং স্থানীয়ভাবে ক্যাপচার করা যাবে না। এটি আপনার ডিভাইসে সংরক্ষণ করে PhotoDew-এ খুলুন।" },
+  "errorImageTooLarge": { "message": "ছবিটি ব্রাউজারের স্থানীয় হস্তান্তর সীমা (8 MB) অতিক্রম করেছে। এটি আপনার ডিভাইসে সংরক্ষণ করে সরাসরি PhotoDew-এ খুলুন।" },
+  "errorCaptureRestricted": { "message": "Chrome এই পৃষ্ঠাটি (যেমন chrome:// বা স্টোর পৃষ্ঠা) ক্যাপচার করতে বাধা দেয়। একটি সাধারণ ওয়েবপৃষ্ঠায় আবার চেষ্টা করুন।" },
+  "errorCaptureFailed": { "message": "স্থানীয়ভাবে ছবিটি ক্যাপচার করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।" },
+  "handoffErrorTimeout": { "message": "PhotoDew ছবিটি গ্রহণ করতে অতিরিক্ত সময় নিয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।" },
+  "handoffErrorExpired": { "message": "স্থানীয় ছবি হস্তান্তরের মেয়াদ শেষ বা উপলব্ধ নয়। অনুগ্রহ করে আবার PhotoDew দিয়ে সম্পাদনা চালু করুন।" }
 }

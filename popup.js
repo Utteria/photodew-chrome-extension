@@ -1,6 +1,24 @@
 const DEFAULT_ORIGIN = 'https://photodew.com';
 const ALLOWED_ORIGINS = new Set(['https://photodew.com', 'https://beta.photodew.com']);
 
+const ERROR_CODE_KEYS = {
+  IMAGE_TOO_LARGE: 'errorImageTooLarge',
+  STORAGE_QUOTA_EXCEEDED: 'errorImageTooLarge',
+  CAPTURE_RESTRICTED: 'errorCaptureRestricted',
+  NO_ACTIVE_TAB: 'errorCaptureRestricted',
+  IMAGE_TAINTED: 'errorImageTainted',
+};
+
+const ERROR_FALLBACKS = {
+  errorImageTooLarge:
+    "Image exceeds the browser's local handoff limit (8 MB). Save it to your device and open it directly in PhotoDew.",
+  errorCaptureRestricted:
+    'Chrome restricts capturing this page (such as chrome:// or store pages). Try again on a regular webpage.',
+  errorImageTainted:
+    "This image is protected by the site's cross-origin rules and cannot be captured locally. Save it to your device and open it in PhotoDew instead.",
+  errorCaptureFailed: 'Could not capture image locally. Please try again.',
+};
+
 function applyI18n() {
   const rtl = ['ar', 'he', 'fa'].includes((chrome.i18n?.getUILanguage?.() || '').split('-')[0].toLowerCase());
   document.documentElement.dir = rtl ? 'rtl' : 'ltr';
@@ -9,6 +27,21 @@ function applyI18n() {
     const msg = key && chrome.i18n?.getMessage?.(key);
     if (msg) el.textContent = msg;
   });
+}
+
+function showError(errorCode) {
+  const banner = document.getElementById('error-banner');
+  if (!banner) return;
+  const key = ERROR_CODE_KEYS[errorCode] || 'errorCaptureFailed';
+  banner.textContent = chrome.i18n?.getMessage?.(key) || ERROR_FALLBACKS[key] || ERROR_FALLBACKS.errorCaptureFailed;
+  banner.hidden = false;
+}
+
+function clearError() {
+  const banner = document.getElementById('error-banner');
+  if (!banner) return;
+  banner.textContent = '';
+  banner.hidden = true;
 }
 
 async function init() {
@@ -27,8 +60,16 @@ async function init() {
     }
   }
 
-  document.getElementById('capture-btn')?.addEventListener('click', () => {
-    chrome.runtime.sendMessage({ type: 'photodew:capture-active-tab' }, () => {
+  const captureBtn = document.getElementById('capture-btn');
+  captureBtn?.addEventListener('click', () => {
+    clearError();
+    captureBtn.disabled = true;
+    chrome.runtime.sendMessage({ type: 'photodew:capture-active-tab' }, (response) => {
+      if (chrome.runtime.lastError || !response?.ok) {
+        captureBtn.disabled = false;
+        showError(response?.errorCode);
+        return;
+      }
       window.close();
     });
   });

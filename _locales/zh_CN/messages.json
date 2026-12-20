@@ -16,5 +16,11 @@
   "optionsEnvBeta": { "message": "测试版 (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "保存" },
   "optionsSaved": { "message": "已保存。" },
-  "optionsSourceLink": { "message": "GitHub 源码" }
+  "optionsSourceLink": { "message": "GitHub 源码" },
+  "errorImageTainted": { "message": "该图片受网站跨域规则保护，无法在本地直接抓取。请先保存到设备，再在 PhotoDew 中打开。" },
+  "errorImageTooLarge": { "message": "图片超过浏览器本地交接上限（8 MB）。请先保存到设备，再直接在 PhotoDew 中打开。" },
+  "errorCaptureRestricted": { "message": "Chrome 限制截取此页面（例如 chrome:// 或应用商店页面）。请在普通网页上重试。" },
+  "errorCaptureFailed": { "message": "无法在本地抓取图片，请重试。" },
+  "handoffErrorTimeout": { "message": "PhotoDew 接收图片超时，请重试。" },
+  "handoffErrorExpired": { "message": "本地图片交接已过期或不可用，请重新选择“使用 PhotoDew 编辑”。" }
 }

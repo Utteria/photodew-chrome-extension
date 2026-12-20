@@ -16,5 +16,11 @@
   "optionsEnvBeta": { "message": "Béta (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "Mentés" },
   "optionsSaved": { "message": "Mentve." },
-  "optionsSourceLink": { "message": "GitHub forráskód" }
+  "optionsSourceLink": { "message": "GitHub forráskód" },
+  "errorImageTainted": { "message": "Ezt a képet a webhely cross-origin szabályai védik, ezért nem rögzíthető helyben. Mentsd el az eszközödre, majd nyisd meg a PhotoDew-ban." },
+  "errorImageTooLarge": { "message": "A kép meghaladja a böngésző helyi átadási korlátját (8 MB). Mentsd el az eszközödre, és nyisd meg közvetlenül a PhotoDew-ban." },
+  "errorCaptureRestricted": { "message": "A Chrome korlátozza ezen oldal rögzítését (például chrome:// vagy áruházi oldalak). Próbáld újra egy normál weboldalon." },
+  "errorCaptureFailed": { "message": "Nem sikerült helyben rögzíteni a képet. Próbáld újra." },
+  "handoffErrorTimeout": { "message": "A PhotoDew túl sokáig várt a kép fogadására. Próbáld újra." },
+  "handoffErrorExpired": { "message": "A helyi képátadás lejárt vagy nem elérhető. Válaszd újra a Szerkesztés PhotoDew-val lehetőséget." }
 }

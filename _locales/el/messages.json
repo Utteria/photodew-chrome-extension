@@ -13,8 +13,14 @@
   "optionsDesc": { "message": "Επιλέξτε ποιο περιβάλλον PhotoDew θα ανοίγει όταν κάνετε δεξί κλικ σε μια εικόνα." },
   "optionsEnvLabel": { "message": "Περιβάλλον προορισμού" },
   "optionsEnvProd": { "message": "Παραγωγής (https://photodew.com)" },
-  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsEnvBeta": { "message": "Έκδοση Beta (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "Αποθήκευση" },
   "optionsSaved": { "message": "Αποθηκεύτηκε." },
-  "optionsSourceLink": { "message": "Πηγαίος κώδικας GitHub" }
+  "optionsSourceLink": { "message": "Πηγαίος κώδικας GitHub" },
+  "errorImageTainted": { "message": "Αυτή η εικόνα προστατεύεται από τους κανόνες cross-origin του ιστότοπου και δεν μπορεί να ληφθεί τοπικά. Αποθηκεύστε τη στη συσκευή σας και ανοίξτε τη στο PhotoDew." },
+  "errorImageTooLarge": { "message": "Η εικόνα υπερβαίνει το τοπικό όριο μεταφοράς του προγράμματος περιήγησης (8 MB). Αποθηκεύστε τη στη συσκευή σας και ανοίξτε τη απευθείας στο PhotoDew." },
+  "errorCaptureRestricted": { "message": "Το Chrome περιορίζει τη λήψη αυτής της σελίδας (όπως σελίδες chrome:// ή του καταστήματος). Δοκιμάστε ξανά σε μια κανονική ιστοσελίδα." },
+  "errorCaptureFailed": { "message": "Δεν ήταν δυνατή η τοπική λήψη της εικόνας. Δοκιμάστε ξανά." },
+  "handoffErrorTimeout": { "message": "Το PhotoDew άργησε υπερβολικά να λάβει την εικόνα. Δοκιμάστε ξανά." },
+  "handoffErrorExpired": { "message": "Η τοπική μεταφορά εικόνας έληξε ή δεν είναι διαθέσιμη. Επιλέξτε ξανά Επεξεργασία με PhotoDew." }
 }

@@ -9,12 +9,18 @@
   "popupOpenBtn": { "message": "Deschide PhotoDew" },
   "popupSettingsBtn": { "message": "Setări" },
   "optionsTitle": { "message": "Extensia PhotoDew" },
-  "optionsBadge": { "message": "Open Source · MIT" },
+  "optionsBadge": { "message": "Cod sursă deschis · MIT" },
   "optionsDesc": { "message": "Alege ce mediu PhotoDew se deschide când faci clic dreapta pe o imagine." },
   "optionsEnvLabel": { "message": "Mediu țintă" },
   "optionsEnvProd": { "message": "Producție (https://photodew.com)" },
-  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsEnvBeta": { "message": "Versiune beta (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "Salvează" },
   "optionsSaved": { "message": "Salvat." },
-  "optionsSourceLink": { "message": "Sursă GitHub" }
+  "optionsSourceLink": { "message": "Sursă GitHub" },
+  "errorImageTainted": { "message": "Această imagine este protejată de regulile cross-origin ale site-ului și nu poate fi capturată local. Salveaz-o pe dispozitiv și deschide-o în PhotoDew." },
+  "errorImageTooLarge": { "message": "Imaginea depășește limita locală de transfer a browserului (8 MB). Salveaz-o pe dispozitiv și deschide-o direct în PhotoDew." },
+  "errorCaptureRestricted": { "message": "Chrome restricționează capturarea acestei pagini (precum chrome:// sau paginile magazinului). Încearcă din nou pe o pagină web obișnuită." },
+  "errorCaptureFailed": { "message": "Nu s-a putut captura imaginea local. Încearcă din nou." },
+  "handoffErrorTimeout": { "message": "PhotoDew a durat prea mult să primească imaginea. Încearcă din nou." },
+  "handoffErrorExpired": { "message": "Transferul local al imaginii a expirat sau nu este disponibil. Alege din nou Editează cu PhotoDew." }
 }

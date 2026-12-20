@@ -13,8 +13,14 @@
   "optionsDesc": { "message": "Odaberite koje se PhotoDew okruženje otvara kada desnim klikom kliknete na sliku." },
   "optionsEnvLabel": { "message": "Ciljno okruženje" },
   "optionsEnvProd": { "message": "Produkcija (https://photodew.com)" },
-  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta verzija (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "Spremi" },
   "optionsSaved": { "message": "Spremljeno." },
-  "optionsSourceLink": { "message": "GitHub izvorni kod" }
+  "optionsSourceLink": { "message": "GitHub izvorni kod" },
+  "errorImageTainted": { "message": "Ova je slika zaštićena pravilima unakrsnog izvora web-mjesta i ne može se lokalno dohvatiti. Spremite je na uređaj i otvorite u PhotoDewu." },
+  "errorImageTooLarge": { "message": "Slika premašuje lokalno ograničenje prijenosa preglednika (8 MB). Spremite je na uređaj i otvorite izravno u PhotoDewu." },
+  "errorCaptureRestricted": { "message": "Chrome ograničava snimanje ove stranice (kao što su chrome:// ili stranice trgovine). Pokušajte ponovno na uobičajenoj web-stranici." },
+  "errorCaptureFailed": { "message": "Nije moguće lokalno dohvatiti sliku. Pokušajte ponovno." },
+  "handoffErrorTimeout": { "message": "PhotoDew je predugo primao sliku. Pokušajte ponovno." },
+  "handoffErrorExpired": { "message": "Lokalni prijenos slike je istekao ili nije dostupan. Ponovno pokrenite Uredi u PhotoDewu." }
 }

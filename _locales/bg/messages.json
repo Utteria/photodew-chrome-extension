@@ -16,5 +16,11 @@
   "optionsEnvBeta": { "message": "Бета (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "Запази" },
   "optionsSaved": { "message": "Запазено." },
-  "optionsSourceLink": { "message": "Изходен код в GitHub" }
+  "optionsSourceLink": { "message": "Изходен код в GitHub" },
+  "errorImageTainted": { "message": "Това изображение е защитено от правилата за междудомейн достъп на сайта и не може да бъде заснето локално. Запазете го на устройството си и го отворете в PhotoDew." },
+  "errorImageTooLarge": { "message": "Изображението надвишава локалното ограничение за прехвърляне на браузъра (8 MB). Запазете го на устройството си и го отворете директно в PhotoDew." },
+  "errorCaptureRestricted": { "message": "Chrome ограничава заснемането на тази страница (например chrome:// или страници на магазина). Опитайте отново на обикновена уеб страница." },
+  "errorCaptureFailed": { "message": "Неуспешно локално заснемане на изображението. Моля, опитайте отново." },
+  "handoffErrorTimeout": { "message": "PhotoDew се забави твърде много при получаването на изображението. Моля, опитайте отново." },
+  "handoffErrorExpired": { "message": "Локалното прехвърляне на изображението е изтекло или не е налично. Изберете отново Редактиране с PhotoDew." }
 }

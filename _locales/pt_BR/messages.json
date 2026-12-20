@@ -13,8 +13,14 @@
   "optionsDesc": { "message": "Escolha qual ambiente do PhotoDew será aberto ao clicar com o botão direito em uma imagem." },
   "optionsEnvLabel": { "message": "Ambiente de destino" },
   "optionsEnvProd": { "message": "Produção (https://photodew.com)" },
-  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsEnvBeta": { "message": "Versão beta (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "Salvar" },
   "optionsSaved": { "message": "Salvo." },
-  "optionsSourceLink": { "message": "Código no GitHub" }
+  "optionsSourceLink": { "message": "Código no GitHub" },
+  "errorImageTainted": { "message": "Esta imagem está protegida pelas regras de origem cruzada do site e não pode ser capturada localmente. Salve-a no seu dispositivo e abra no PhotoDew." },
+  "errorImageTooLarge": { "message": "A imagem excede o limite local de transferência do navegador (8 MB). Salve-a no seu dispositivo e abra diretamente no PhotoDew." },
+  "errorCaptureRestricted": { "message": "O Chrome restringe a captura desta página (como chrome:// ou páginas da loja). Tente novamente em uma página web comum." },
+  "errorCaptureFailed": { "message": "Não foi possível capturar a imagem localmente. Tente novamente." },
+  "handoffErrorTimeout": { "message": "O PhotoDew demorou demais para receber a imagem. Tente novamente." },
+  "handoffErrorExpired": { "message": "A transferência local da imagem expirou ou está indisponível. Acione Editar com PhotoDew novamente." }
 }

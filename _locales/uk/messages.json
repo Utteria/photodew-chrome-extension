@@ -16,5 +16,11 @@
   "optionsEnvBeta": { "message": "Бета (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "Зберегти" },
   "optionsSaved": { "message": "Збережено." },
-  "optionsSourceLink": { "message": "Вихідний код на GitHub" }
+  "optionsSourceLink": { "message": "Вихідний код на GitHub" },
+  "errorImageTainted": { "message": "Це зображення захищене правилами міждоменного доступу сайту й не може бути захоплене локально. Збережіть його на пристрій і відкрийте в PhotoDew." },
+  "errorImageTooLarge": { "message": "Зображення перевищує ліміт локальної передачі браузера (8 МБ). Збережіть його на пристрій і відкрийте напряму в PhotoDew." },
+  "errorCaptureRestricted": { "message": "Chrome обмежує захоплення цієї сторінки (наприклад, chrome:// або сторінок магазину). Спробуйте ще раз на звичайній вебсторінці." },
+  "errorCaptureFailed": { "message": "Не вдалося захопити зображення локально. Спробуйте ще раз." },
+  "handoffErrorTimeout": { "message": "PhotoDew занадто довго отримував зображення. Спробуйте ще раз." },
+  "handoffErrorExpired": { "message": "Локальна передача зображення застаріла або недоступна. Виберіть «Редагувати в PhotoDew» ще раз." }
 }

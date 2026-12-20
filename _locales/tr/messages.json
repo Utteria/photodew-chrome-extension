@@ -13,8 +13,14 @@
   "optionsDesc": { "message": "Bir görsele sağ tıkladığınızda hangi PhotoDew ortamının açılacağını seçin." },
   "optionsEnvLabel": { "message": "Hedef ortam" },
   "optionsEnvProd": { "message": "Üretim (https://photodew.com)" },
-  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta sürümü (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "Kaydet" },
   "optionsSaved": { "message": "Kaydedildi." },
-  "optionsSourceLink": { "message": "GitHub Kaynağı" }
+  "optionsSourceLink": { "message": "GitHub Kaynağı" },
+  "errorImageTainted": { "message": "Bu görsel sitenin çapraz kaynak kurallarıyla korunuyor ve yerel olarak yakalanamıyor. Cihazınıza kaydedip PhotoDew içinde açın." },
+  "errorImageTooLarge": { "message": "Görsel tarayıcının yerel aktarım sınırını (8 MB) aşıyor. Cihazınıza kaydedip doğrudan PhotoDew içinde açın." },
+  "errorCaptureRestricted": { "message": "Chrome bu sayfanın yakalanmasını kısıtlıyor (chrome:// veya mağaza sayfaları gibi). Normal bir web sayfasında tekrar deneyin." },
+  "errorCaptureFailed": { "message": "Görsel yerel olarak yakalanamadı. Lütfen tekrar deneyin." },
+  "handoffErrorTimeout": { "message": "PhotoDew görseli almakta gecikti. Lütfen tekrar deneyin." },
+  "handoffErrorExpired": { "message": "Yerel görsel aktarımı süresi doldu veya kullanılamıyor. Lütfen PhotoDew ile Düzenle seçeneğini tekrar kullanın." }
 }

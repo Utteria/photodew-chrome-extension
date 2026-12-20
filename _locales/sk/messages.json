@@ -9,12 +9,18 @@
   "popupOpenBtn": { "message": "Otvoriť PhotoDew" },
   "popupSettingsBtn": { "message": "Nastavenia" },
   "optionsTitle": { "message": "Rozšírenie PhotoDew" },
-  "optionsBadge": { "message": "Open Source · MIT" },
+  "optionsBadge": { "message": "Otvorený zdroj · MIT" },
   "optionsDesc": { "message": "Vyberte, ktoré prostredie PhotoDew sa otvorí po kliknutí pravým tlačidlom na obrázok." },
   "optionsEnvLabel": { "message": "Cieľové prostredie" },
   "optionsEnvProd": { "message": "Produkčné (https://photodew.com)" },
-  "optionsEnvBeta": { "message": "Beta (https://beta.photodew.com)" },
+  "optionsEnvBeta": { "message": "Beta verzia (https://beta.photodew.com)" },
   "optionsSaveBtn": { "message": "Uložiť" },
   "optionsSaved": { "message": "Uložené." },
-  "optionsSourceLink": { "message": "Zdrojový kód na GitHub" }
+  "optionsSourceLink": { "message": "Zdrojový kód na GitHub" },
+  "errorImageTainted": { "message": "Tento obrázok je chránený pravidlami cross-origin webu a nemožno ho lokálne zachytiť. Uložte si ho do zariadenia a otvorte v PhotoDew." },
+  "errorImageTooLarge": { "message": "Obrázok prekračuje lokálny limit prenosu prehliadača (8 MB). Uložte si ho do zariadenia a otvorte priamo v PhotoDew." },
+  "errorCaptureRestricted": { "message": "Chrome obmedzuje snímanie tejto stránky (napr. stránky chrome:// alebo obchodu). Skúste to znova na bežnej webovej stránke." },
+  "errorCaptureFailed": { "message": "Obrázok sa nepodarilo lokálne zachytiť. Skúste to znova." },
+  "handoffErrorTimeout": { "message": "PhotoDew prijímal obrázok príliš dlho. Skúste to znova." },
+  "handoffErrorExpired": { "message": "Lokálne odovzdanie obrázka vypršalo alebo nie je dostupné. Zvoľte znova Upraviť v PhotoDew." }
 }

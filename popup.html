@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PhotoDew</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <main class="pd-card pd-popup">
@@ -19,6 +20,7 @@
         Right-click any image on any webpage and choose Edit with PhotoDew.
         Images stay 100% in your browser.
       </p>
+      <p id="error-banner" class="pd-error" role="alert" aria-live="assertive" hidden></p>
       <div class="pd-actions">
         <button id="capture-btn" type="button" class="pd-btn pd-btn--primary" data-i18n="popupCaptureBtn">
           Capture visible page &amp; edit
