@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const POPUP_SRC = fs.readFileSync(path.join(ROOT, 'popup.js'), 'utf8');
 const POPUP_HTML = fs.readFileSync(path.join(ROOT, 'popup.html'), 'utf8');
+const OPTIONS_SRC = fs.readFileSync(path.join(ROOT, 'options.js'), 'utf8');
+const OPTIONS_HTML = fs.readFileSync(path.join(ROOT, 'options.html'), 'utf8');
 
 function createPopupHarness(options = {}) {
   const elements = new Map();
@@ -55,11 +57,12 @@ function createPopupHarness(options = {}) {
       create: () => {},
     },
     i18n: {
-      getUILanguage: () => 'en',
+      getUILanguage: () => options.uiLanguage || 'en',
       getMessage: (key) => options.i18n?.[key] || `msg:${key}`,
     },
   };
 
+  const docElement = { dir: 'ltr', lang: 'en' };
   const sandbox = {
     chrome,
     URL,
@@ -70,7 +73,7 @@ function createPopupHarness(options = {}) {
       close: () => { windowClosed = true; },
     },
     document: {
-      documentElement: { dir: 'ltr' },
+      documentElement: docElement,
       querySelectorAll: () => [],
       getElementById: (id) => elements.get(id) || null,
     },
@@ -81,6 +84,7 @@ function createPopupHarness(options = {}) {
 
   return {
     elements,
+    docElement,
     isClosed: () => windowClosed,
   };
 }
@@ -136,4 +140,43 @@ test('popup.js closes popup when capture succeeds (response.ok === true)', async
   h.elements.get('capture-btn').click();
 
   assert.equal(h.isClosed(), true, 'popup should close on successful capture');
+});
+
+test('popup.js and options.js set documentElement.lang and dir=rtl for RTL UI languages', async () => {
+  const hPopup = createPopupHarness({ uiLanguage: 'fa' });
+  await new Promise((r) => setImmediate(r));
+  assert.equal(hPopup.docElement.lang, 'fa');
+  assert.equal(hPopup.docElement.dir, 'rtl');
+
+  assert.match(OPTIONS_HTML, /<title data-i18n="optionsPageTitle">/);
+  assert.doesNotMatch(OPTIONS_HTML, /optionsBadge/);
+
+  const optDocEl = { dir: 'ltr', lang: 'en' };
+  const titleEl = {
+    getAttribute: (k) => (k === 'data-i18n' ? 'optionsPageTitle' : null),
+    textContent: '',
+  };
+  const optSandbox = {
+    chrome: {
+      storage: { sync: { get: async (d) => d, set: async () => {} } },
+      i18n: {
+        getUILanguage: () => 'ar',
+        getMessage: (k) => (k === 'optionsPageTitle' ? 'إعدادات إضافة PhotoDew' : k),
+      },
+    },
+    Set,
+    String,
+    setTimeout: () => 0,
+    document: {
+      documentElement: optDocEl,
+      querySelectorAll: () => [titleEl],
+      getElementById: () => null,
+    },
+  };
+  vm.createContext(optSandbox);
+  vm.runInContext(OPTIONS_SRC, optSandbox, { filename: 'options.js' });
+  await new Promise((r) => setImmediate(r));
+  assert.equal(optDocEl.lang, 'ar');
+  assert.equal(optDocEl.dir, 'rtl');
+  assert.equal(titleEl.textContent, 'إعدادات إضافة PhotoDew');
 });

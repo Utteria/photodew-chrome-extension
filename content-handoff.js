@@ -23,14 +23,21 @@
     const existing = document.getElementById(noticeId);
     if (existing) existing.remove();
 
+    const uiLang = String(chrome.i18n?.getUILanguage?.() || 'en').replace(/_/g, '-');
+    const rtl = ['ar', 'he', 'fa'].includes(uiLang.split(/[-_]/)[0].toLowerCase());
+
     const el = document.createElement('div');
     el.id = noticeId;
+    el.dir = rtl ? 'rtl' : 'ltr';
+    el.lang = uiLang;
     el.setAttribute('role', 'alert');
     el.textContent = text;
     Object.assign(el.style, {
       position: 'fixed',
       top: '16px',
-      right: '16px',
+      ...(rtl
+        ? { left: '16px', marginInlineEnd: '16px', textAlign: 'right' }
+        : { right: '16px', marginInlineStart: '16px', textAlign: 'left' }),
       zIndex: '2147483647',
       maxWidth: '360px',
       padding: '12px 16px',
@@ -41,7 +48,7 @@
       boxShadow: '0 8px 24px rgba(0, 0, 0, 0.28)',
       fontFamily: 'system-ui, -apple-system, sans-serif',
       fontSize: '13px',
-      lineHeight: '1.45',
+      lineHeight: rtl ? '1.65' : '1.45',
     });
     (document.body || document.documentElement)?.appendChild(el);
     window.setTimeout(() => {
@@ -64,19 +71,19 @@
       if (chrome.runtime.lastError || !response?.ok || !response.payload?.bytesBase64) {
         showNotice(
           'handoffErrorExpired',
-          'Local image handoff expired or is unavailable. Please trigger Edit with PhotoDew again.',
+          'The image transfer expired or could not be found. Right-click the image and choose Edit with PhotoDew again.',
         );
         return;
       }
 
-      const { bytesBase64, filename, mimeType } = response.payload;
+      const { bytesBase64, filename, mimeType, resized, originalWidth, originalHeight } = response.payload;
       let bytes;
       try {
         bytes = base64ToUint8Array(bytesBase64);
       } catch {
         showNotice(
           'handoffErrorExpired',
-          'Local image handoff expired or is unavailable. Please trigger Edit with PhotoDew again.',
+          'The image transfer expired or could not be found. Right-click the image and choose Edit with PhotoDew again.',
         );
         return;
       }
@@ -116,17 +123,24 @@
           return;
         }
         attempts += 1;
-        window.postMessage(
-          {
-            type: 'photodew:open-image',
-            version: 1,
-            handoffId,
-            filename: filename || 'web-image.png',
-            mimeType: mimeType || 'image/png',
-            bytes,
-          },
-          window.location.origin,
-        );
+        const messagePayload = {
+          type: 'photodew:open-image',
+          version: 1,
+          handoffId,
+          filename: filename || 'web-image.png',
+          mimeType: mimeType || 'image/png',
+          bytes,
+        };
+        if (resized === true) {
+          messagePayload.resized = true;
+          if (typeof originalWidth === 'number' && originalWidth > 0) {
+            messagePayload.originalWidth = originalWidth;
+          }
+          if (typeof originalHeight === 'number' && originalHeight > 0) {
+            messagePayload.originalHeight = originalHeight;
+          }
+        }
+        window.postMessage(messagePayload, window.location.origin);
         retryTimer = window.setTimeout(deliver, RETRY_INTERVAL_MS);
       };
 

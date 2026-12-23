@@ -31,13 +31,23 @@ const ERROR_CODE_TO_I18N_KEY = {
 
 const ERROR_FALLBACK_TEXT = {
   errorImageTainted:
-    "This image is protected by the site's cross-origin rules and cannot be captured locally. Save it to your device and open it in PhotoDew instead.",
+    'This website restricts reading this image directly. Save the image to your computer first, then drag it into PhotoDew.',
   errorImageTooLarge:
-    "Image exceeds the browser's local handoff limit (8 MB). Save it to your device and open it directly in PhotoDew.",
+    'This image is too large to send directly from the webpage. Save the image to your computer first, then drag it into PhotoDew.',
   errorCaptureRestricted:
-    'Chrome restricts capturing this page (such as chrome:// or store pages). Try again on a regular webpage.',
-  errorCaptureFailed: 'Could not capture image locally. Please try again.',
+    'The browser does not allow capturing system or store pages. Please try again on a regular webpage.',
+  errorCaptureFailed: 'Could not capture the image locally. Please try again.',
 };
+
+const RTL_LANGS = new Set(['ar', 'he', 'fa']);
+
+function getUiLanguageTag() {
+  return String(chrome.i18n?.getUILanguage?.() || 'en').replace(/_/g, '-');
+}
+
+function isRtlLanguage(langTag) {
+  return RTL_LANGS.has(String(langTag || '').split(/[-_]/)[0].toLowerCase());
+}
 
 async function getTargetOrigin() {
   const { targetOrigin } = await chrome.storage.sync.get({
@@ -193,19 +203,24 @@ async function captureImageInPageContext(srcUrl) {
 }
 
 // Lightweight self-contained page toast for explicit local error feedback.
-function showPageErrorToast(messageText) {
+function showPageErrorToast(messageText, isRtl = false, langTag = 'en') {
   const id = 'photodew-ext-error-toast';
   const existing = document.getElementById(id);
   if (existing) existing.remove();
 
+  const rtl = Boolean(isRtl);
   const el = document.createElement('div');
   el.id = id;
+  el.dir = rtl ? 'rtl' : 'ltr';
+  if (langTag) el.lang = langTag;
   el.setAttribute('role', 'alert');
   el.textContent = messageText;
   Object.assign(el.style, {
     position: 'fixed',
     top: '16px',
-    right: '16px',
+    ...(rtl
+      ? { left: '16px', marginInlineEnd: '16px', textAlign: 'right' }
+      : { right: '16px', marginInlineStart: '16px', textAlign: 'left' }),
     zIndex: '2147483647',
     maxWidth: '360px',
     padding: '12px 16px',
@@ -216,7 +231,7 @@ function showPageErrorToast(messageText) {
     boxShadow: '0 8px 24px rgba(0, 0, 0, 0.28)',
     fontFamily: 'system-ui, -apple-system, sans-serif',
     fontSize: '13px',
-    lineHeight: '1.45',
+    lineHeight: rtl ? '1.65' : '1.45',
   });
   (document.body || document.documentElement)?.appendChild(el);
   setTimeout(() => {
@@ -249,14 +264,16 @@ async function reportLocalError(tabId, errorCode) {
     }
 
     if (chrome.scripting?.executeScript) {
+      const langTag = getUiLanguageTag();
+      const rtl = isRtlLanguage(langTag);
       try {
         await chrome.scripting.executeScript({
           target: { tabId },
           func: showPageErrorToast,
-          args: [message],
+          args: [message, rtl, langTag],
         });
       } catch {
-        // Restricted pages (chrome://, store) disallow scripting; badge/title still displays.
+        // Restricted browser pages disallow scripting; badge/title still displays.
       }
     }
   }
@@ -340,7 +357,7 @@ async function captureImageFromTab(info, tab) {
     }
   }
 
-  // Secondary 100% local fetch fallback in SW (works for CORS-enabled CDNs even on restricted frames).
+  // Secondary 100% local fetch fallback in SW (works for public CDNs even on restricted frames).
   const workerFetched = await fetchImageInWorkerLocally(srcUrl);
   if (workerFetched) {
     return { ok: true, payload: workerFetched };
@@ -417,6 +434,9 @@ async function fitPayloadWithinQuota(rawPayload) {
               bytesBase64: arrayBufferToBase64(await webpBlob.arrayBuffer()),
               mimeType: 'image/webp',
               filename: replaceExtension(filename, 'webp'),
+              resized: true,
+              originalWidth: bitmap.width,
+              originalHeight: bitmap.height,
             },
           };
         }

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PhotoDew Extension Settings</title>
+    <title data-i18n="optionsPageTitle">PhotoDew Extension Settings</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -13,16 +13,15 @@
           <span class="pd-brand__dot" aria-hidden="true"></span>
           <span data-i18n="optionsTitle">PhotoDew Extension</span>
         </div>
-        <span class="pd-pill" data-i18n="optionsBadge">Open Source · MIT</span>
       </header>
       <p class="pd-desc" data-i18n="optionsDesc">
-        Choose which PhotoDew environment opens when you right-click an image.
+        Choose which PhotoDew version opens when you right-click an image.
       </p>
       <div class="pd-field">
-        <label for="env-select" data-i18n="optionsEnvLabel">Target environment</label>
+        <label for="env-select" data-i18n="optionsEnvLabel">PhotoDew version</label>
         <select id="env-select" class="pd-select">
-          <option value="https://photodew.com" data-i18n="optionsEnvProd">Production (https://photodew.com)</option>
-          <option value="https://beta.photodew.com" data-i18n="optionsEnvBeta">Beta (https://beta.photodew.com)</option>
+          <option value="https://photodew.com" data-i18n="optionsEnvProd">Standard (photodew.com)</option>
+          <option value="https://beta.photodew.com" data-i18n="optionsEnvBeta">Preview (beta.photodew.com)</option>
         </select>
       </div>
       <div class="pd-actions">

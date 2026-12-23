@@ -2,8 +2,8 @@
 // Real Chromium MV3 end-to-end tests for PhotoDew Chrome Extension.
 // Exercises unmodified manifest.json (zero host_permissions, production ALLOWED_ORIGINS),
 // background.js, and content-handoff.js across 3 real-world scenarios:
-//   1. Non-CORS cross-origin image 0-upload capture + ACK-gated session deletion
-//   2. >8 MiB high-entropy random-pixel 4K PNG -> SW OffscreenCanvas WebP ladder under 8 MiB quota
+//   1. Standard webpage image 0-upload capture + ACK-gated session deletion
+//   2. >8 MiB high-entropy random-pixel 4K PNG -> SW OffscreenCanvas WebP ladder under 8 MiB quota + resized metadata
 //   3. 4-6s delayed receiver listener mount -> 15s retry window delivery + ACK-gated session deletion
 //
 // Note on context menu invocation:
@@ -199,6 +199,9 @@ function receiverHtml({ mountDelayMs = 0 } = {}) {
           version: data.version,
           filename: data.filename,
           mimeType: data.mimeType,
+          resized: data.resized,
+          originalWidth: data.originalWidth,
+          originalHeight: data.originalHeight,
           byteLength: bytes.byteLength,
           width,
           height,
@@ -288,7 +291,7 @@ async function main() {
       `highEntropy4K=${highEntropy4kPng.byteLength} B (${(highEntropy4kPng.byteLength / ONE_MIB).toFixed(2)} MiB)`,
   );
 
-  // Track requests to Source Server (non-CORS) and Receiver Server
+  // Track requests to Source Server (no Access-Control header) and Receiver Server
   const sourceRequests = [];
   const receiverRequests = [];
   const interceptedProdRequests = [];
@@ -304,15 +307,15 @@ async function main() {
     });
 
     // Intentionally omit Access-Control-Allow-Origin on ALL responses!
-    if (req.url === '/source-nocors.html') {
+    if (req.url === '/source-sample.html') {
       res.writeHead(200, {
         'Content-Type': 'text/html; charset=utf-8',
-        'Set-Cookie': 'pd_local_auth=ok; Path=/',
+        'Set-Cookie': 'pd_session_token=ok; Path=/',
       });
-      res.end('<!doctype html><html><body><img id="img" src="/private-photo.png" alt="private"></body></html>');
+      res.end('<!doctype html><html><body><img id="img" src="/sample-photo.png" alt="sample"></body></html>');
       return;
     }
-    if (req.url === '/private-photo.png') {
+    if (req.url === '/sample-photo.png') {
       res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'no-store' });
       res.end(smallPng);
       return;
@@ -433,22 +436,22 @@ async function main() {
     });
 
     // =========================================================================
-    // Scenario 1: Non-CORS cross-origin image 0-upload capture + ACK deletion
+    // Scenario 1: Standard webpage image 0-upload capture + ACK deletion
     // =========================================================================
-    console.log('\n--- Scenario 1: Non-CORS image 0-upload capture + ACK-gated session deletion ---');
+    console.log('\n--- Scenario 1: Webpage image 0-upload capture + ACK-gated session deletion ---');
     currentReceiverMountDelayMs = 0;
     sourceRequests.length = 0;
     receiverRequests.length = 0;
     interceptedProdRequests.length = 0;
 
     const s1Page = await context.newPage();
-    await s1Page.goto(`${sourceServer.origin}/source-nocors.html`, { waitUntil: 'networkidle' });
+    await s1Page.goto(`${sourceServer.origin}/source-sample.html`, { waitUntil: 'networkidle' });
     await s1Page.waitForFunction(() => {
       const img = document.getElementById('img');
       return Boolean(img && img.complete && img.naturalWidth === 320 && img.naturalHeight === 240);
     });
 
-    const s1SrcUrl = `${sourceServer.origin}/private-photo.png`;
+    const s1SrcUrl = `${sourceServer.origin}/sample-photo.png`;
     const { receiverPage: s1Receiver } = await triggerRealEditImageHandoff({
       context,
       bcdp,
@@ -477,6 +480,9 @@ async function main() {
     assert.equal(s1Msg.height, 240);
     assert.equal(s1Msg.byteLength, smallPng.byteLength);
     assert.equal(s1Msg.sha256, smallPngSha, 'Delivered bytes must match source PNG byte-for-byte');
+    assert.equal(s1Msg.resized, undefined, 'Unmodified small image must not set resized metadata');
+    assert.equal(s1Msg.originalWidth, undefined);
+    assert.equal(s1Msg.originalHeight, undefined);
 
     // Verify 0 upload/proxy requests to photodew.com or receiver server
     for (const r of interceptedProdRequests) {
@@ -489,15 +495,15 @@ async function main() {
       assert.equal(r.bodyBytes, 0, `Unexpected upload body bytes to receiver: ${r.bodyBytes}`);
     }
 
-    // Verify source image was captured in page context (same-origin + cookie, zero SW CORS fetch)
-    const imgFetches = sourceRequests.filter((r) => r.url === '/private-photo.png');
+    // Verify source image was captured in page context (same-origin + page credentials, zero SW external fetch)
+    const imgFetches = sourceRequests.filter((r) => r.url === '/sample-photo.png');
     assert.ok(imgFetches.length >= 2, 'Expected initial <img> load + page-context fetch');
     assert.ok(
       imgFetches.every((r) => r.secFetchSite === 'same-origin' && !String(r.origin || '').startsWith('chrome-extension://')),
       `Expected only same-origin page-context fetches, saw: ${JSON.stringify(imgFetches)}`,
     );
     assert.ok(
-      imgFetches.some((r) => String(r.cookie || '').includes('pd_local_auth=ok')),
+      imgFetches.some((r) => String(r.cookie || '').includes('pd_session_token=ok')),
       'Expected page-context capture to include page credentials/cookies',
     );
 
@@ -572,6 +578,9 @@ async function main() {
       return {
         mimeType: entry.mimeType,
         filename: entry.filename,
+        resized: entry.resized,
+        originalWidth: entry.originalWidth,
+        originalHeight: entry.originalHeight,
         base64Length: entry.bytesBase64.length,
         encodedJsonBytes,
       };
@@ -579,6 +588,9 @@ async function main() {
 
     assert.ok(s2StoredInfo, 'Scenario 2 session entry must still exist prior to ACK');
     assert.equal(s2StoredInfo.mimeType, 'image/webp', 'Oversized >8 MiB PNG must be compressed to image/webp');
+    assert.equal(s2StoredInfo.resized, true, 'Oversized compressed image must store resized: true');
+    assert.equal(s2StoredInfo.originalWidth, 3840);
+    assert.equal(s2StoredInfo.originalHeight, 2160);
     assert.ok(
       s2StoredInfo.encodedJsonBytes <= MAX_HANDOFF_ENCODED_BYTES,
       `Session entry (${s2StoredInfo.encodedJsonBytes} B) must fit under 8 MiB (${MAX_HANDOFF_ENCODED_BYTES} B) cap`,
@@ -586,6 +598,9 @@ async function main() {
     assert.equal(s2Msg.handoffId, s2HandoffId);
     assert.equal(s2Msg.mimeType, 'image/webp');
     assert.equal(s2Msg.filename, 'noise-4k.webp');
+    assert.equal(s2Msg.resized, true, 'Receiver postMessage must receive resized: true on compressed 4K image');
+    assert.equal(s2Msg.originalWidth, 3840);
+    assert.equal(s2Msg.originalHeight, 2160);
     assert.equal(s2Msg.width, 3840, `Expected 4K width 3840, got ${s2Msg.width}`);
     assert.equal(s2Msg.height, 2160, `Expected 4K height 2160, got ${s2Msg.height}`);
     assert.ok(s2Msg.byteLength > 0 && s2Msg.byteLength < 6 * ONE_MIB, `Unexpected compressed WebP size: ${s2Msg.byteLength}`);
