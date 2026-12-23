@@ -65,6 +65,9 @@ const GLOBAL_FORBIDDEN_RULES = [
 
   // Redline 8: Obsolete GitHub PRIVACY.md URL must not be used as Store Privacy Policy URL
   { id: 'REDLINE_STALE_PRIVACY_URL', re: /github\.com\/Utteria\/photodew-chrome-extension\/blob\/main\/PRIVACY\.md/gi },
+
+  // Immutable KYB/Legal Truth: Only the unified role email support@utteria.com is allowed
+  { id: 'non-role-utteria-email', re: /\b(?!support@)[a-z0-9._%+-]+@utteria\.com\b/i, label: 'non-role @utteria.com email (use support@utteria.com)' },
 ];
 
 // Additional rules enforced on user-facing UI, runtime scripts, store listing, and all 36 locale files
@@ -197,12 +200,14 @@ export function checkCopyCompliance({ repoRoot = ROOT, checkKybDocs = true } = {
       : GLOBAL_FORBIDDEN_RULES;
 
     for (const rule of rules) {
-      rule.re.lastIndex = 0;
+      const re = rule.re.global ? rule.re : new RegExp(rule.re.source, `${rule.re.flags}g`);
+      re.lastIndex = 0;
+      const labelSuffix = rule.label ? ` (${rule.label})` : '';
       let match;
-      while ((match = rule.re.exec(content)) !== null) {
+      while ((match = re.exec(content)) !== null) {
         const line = findLineNumber(content, match.index);
-        violations.push(`${relPath}:${line} [${rule.id}] forbidden match ${JSON.stringify(match[0])}`);
-        if (match[0].length === 0) rule.re.lastIndex += 1;
+        violations.push(`${relPath}:${line} [${rule.id}]${labelSuffix} forbidden match ${JSON.stringify(match[0])}`);
+        if (match[0].length === 0) re.lastIndex += 1;
       }
     }
 

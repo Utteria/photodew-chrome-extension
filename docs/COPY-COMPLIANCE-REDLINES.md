@@ -6,7 +6,7 @@ This document codifies the permanent compliance redlines governing all user-faci
 
 - **Developer & Operator**: `Beijing Chaoshuang Technology Co., Ltd.` (北京超爽科技有限公司)
 - **Registered Address**: `Room 801, Tower B, 8/F, Building 1, No. 28 Xinxi Road, Haidian District, Beijing, 100085, China`
-- **Unified Verified Support & Privacy Email**: `support@utteria.com`
+- **Unified Verified Support & Privacy Email**: `support@utteria.com` (never use non-role `@utteria.com` addresses anywhere in code, docs, locales, or test fixtures)
 - **Main Site Legal URLs**:
   - Terms of Service: `https://photodew.com/terms`
   - Privacy Policy: `https://photodew.com/privacy` (MUST be used as the Chrome Web Store Privacy Policy URL)
@@ -30,6 +30,6 @@ This document codifies the permanent compliance redlines governing all user-faci
 10. **Permanent Free-Forever & Zero Paid/Pro Language**: Never introduce paid tiers, `Pro` references, subscriptions, pricing, license keys, paywalls, free trials, or entitlement activation copy (English or localized across all 35 non-English locales). Only the 3 real open-source font names (`Be Vietnam Pro`, `Crimson Pro`, `Source Code Pro`) and the exact verbatim free-forever legal negation disclosure are allowlisted.
 11. **Dual CI Hard Locks & Release Zip Hygiene**:
     - **Hard Lock ① (`node scripts/verify-i18n.mjs`)**: Enforces 36-locale zero missing/extra keys, placeholder parity, and anti-English-stuffing.
-    - **Hard Lock ② (`node scripts/check-copy-compliance.mjs`)**: Enforces zero forbidden English + 35-locale words (including the paid/`Pro`/subscription/entitlement family) and required KYB/legal truths.
+    - **Hard Lock ② (`node scripts/check-copy-compliance.mjs`)**: Enforces zero forbidden English + 35-locale words (including the paid/`Pro`/subscription/entitlement family), blocks non-role `@utteria.com` addresses (`non-role-utteria-email`), and verifies required KYB/legal truths.
     - Both hard locks MUST run in `npm test`, `.github/workflows/ci.yml`, `.github/workflows/release.yml`, and `scripts/build-zip.sh`.
     - `docs/`, `store-assets/`, `scripts/`, `test/`, `node_modules/`, and repo metadata MUST be strictly excluded from Chrome Web Store release zips.
