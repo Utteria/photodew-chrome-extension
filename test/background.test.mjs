@@ -35,6 +35,7 @@ function createBackgroundHarness(options = {}) {
       onMessage: { addListener: (fn) => { listeners.onMessage = fn; } },
     },
     i18n: {
+      getUILanguage: () => options.uiLanguage || 'en',
       getMessage: (key) => options.i18n?.[key] || key,
     },
     contextMenus: {
@@ -158,7 +159,7 @@ function createBackgroundHarness(options = {}) {
           blob: async () => new Blob([buf], { type: meta || 'image/png' }),
         };
       }
-      throw new TypeError('Failed to fetch (CORS blocked)');
+      throw new TypeError('Failed to fetch (blocked by site policy)');
     }),
   };
 
@@ -208,7 +209,7 @@ test('MENU_EDIT_IMAGE captures image via chrome.scripting.executeScript in targe
   });
 
   await h.listeners.onClicked(
-    { menuItemId: 'photodew-edit-image', srcUrl: 'https://private.intranet.local/secret/photo.png', frameId: 7 },
+    { menuItemId: 'photodew-edit-image', srcUrl: 'https://images.example.test/sample/photo.png', frameId: 7 },
     { id: 42, windowId: 1 },
   );
 
@@ -224,13 +225,16 @@ test('MENU_EDIT_IMAGE captures image via chrome.scripting.executeScript in targe
   assert.ok(stored);
   assert.equal(stored.bytesBase64, sampleBase64);
   assert.equal(stored.filename, 'photo.png');
+  assert.equal(stored.resized, undefined, 'unmodified image must not set resized metadata');
+  assert.equal(stored.originalWidth, undefined);
+  assert.equal(stored.originalHeight, undefined);
 });
 
 test('MENU_EDIT_IMAGE shows local error feedback and never opens blank tab or forwards URL on tainted/uncapturable image', async () => {
   const h = createBackgroundHarness({
     onExecuteScript: async (inj) => {
       // First call is capture; second call (if any) may be toast injection.
-      if (inj.args?.[0] === 'https://cross-origin.example/tainted.jpg') {
+      if (inj.args?.[0] === 'https://restricted.example.test/tainted.jpg') {
         return [{ result: { ok: false, errorCode: 'IMAGE_TAINTED' } }];
       }
       return [{ result: null }];
@@ -238,7 +242,7 @@ test('MENU_EDIT_IMAGE shows local error feedback and never opens blank tab or fo
   });
 
   await h.listeners.onClicked(
-    { menuItemId: 'photodew-edit-image', srcUrl: 'https://cross-origin.example/tainted.jpg', frameId: 0 },
+    { menuItemId: 'photodew-edit-image', srcUrl: 'https://restricted.example.test/tainted.jpg', frameId: 0 },
     { id: 55, windowId: 1 },
   );
 
@@ -324,6 +328,9 @@ test('oversized image (>8 MiB encoded) is compressed via OffscreenCanvas WebP to
   assert.ok(stored);
   assert.equal(stored.mimeType, 'image/webp');
   assert.ok(stored.bytesBase64.length < 8 * 1024 * 1024);
+  assert.equal(stored.resized, true, 'compressed/downscaled image must attach resized: true');
+  assert.equal(stored.originalWidth, 3840);
+  assert.equal(stored.originalHeight, 2160);
 });
 
 test('oversized image that cannot fit < 8 MiB returns structured { ok: false, errorCode: IMAGE_TOO_LARGE }', async () => {
@@ -496,7 +503,7 @@ test('injected page-context capture function supports credentials:include fetch,
   });
 
   await h.listeners.onClicked(
-    { menuItemId: 'photodew-edit-image', srcUrl: 'https://intranet.local/a.png', frameId: 0 },
+    { menuItemId: 'photodew-edit-image', srcUrl: 'https://images.example.test/sample/a.png', frameId: 0 },
     { id: 1, windowId: 1 },
   );
   assert.equal(typeof injectedFn, 'function');
@@ -514,15 +521,15 @@ test('injected page-context capture function supports credentials:include fetch,
       fetchInits.push(init);
       return {
         ok: true,
-        blob: async () => new Blob([Buffer.from('cookie-img')], { type: 'image/png' }),
+        blob: async () => new Blob([Buffer.from('sample-img-bytes')], { type: 'image/png' }),
       };
     },
-    document: { images: [], baseURI: 'https://intranet.local/' },
+    document: { images: [], baseURI: 'https://images.example.test/' },
   });
-  const res1 = await vm.runInContext(fnSource, page1)('https://intranet.local/a.png');
+  const res1 = await vm.runInContext(fnSource, page1)('https://images.example.test/sample/a.png');
   assert.equal(res1.ok, true);
   assert.equal(fetchInits[0].credentials, 'include');
-  assert.equal(res1.bytesBase64, Buffer.from('cookie-img').toString('base64'));
+  assert.equal(res1.bytesBase64, Buffer.from('sample-img-bytes').toString('base64'));
 
   // 2. Fallback to loaded <img> -> canvas when fetch fails
   const canvasB64 = Buffer.from('canvas-png').toString('base64');
@@ -553,7 +560,7 @@ test('injected page-context capture function supports credentials:include fetch,
   assert.equal(res2.ok, true);
   assert.equal(res2.bytesBase64, canvasB64);
 
-  // 3. Cross-origin tainted canvas returns IMAGE_TAINTED
+  // 3. Restricted tainted canvas returns IMAGE_TAINTED
   const page3 = vm.createContext({
     Uint8Array,
     btoa,
@@ -579,5 +586,60 @@ test('injected page-context capture function supports credentials:include fetch,
   });
   const res3 = await vm.runInContext(fnSource, page3)('https://other.example.net/tainted.png');
   assert.deepEqual(JSON.parse(JSON.stringify(res3)), { ok: false, errorCode: 'IMAGE_TAINTED' });
+});
+
+test('showPageErrorToast applies dir=rtl, left/logical margin, and comfortable line-height for ar/he/fa', async () => {
+  let toastInjection = null;
+  const h = createBackgroundHarness({
+    uiLanguage: 'ar',
+    i18n: { errorImageTainted: 'رسالة خطأ تجريبية' },
+    onExecuteScript: async (inj) => {
+      if (inj.args?.[0] === 'https://restricted.example.test/sample.jpg') {
+        return [{ result: { ok: false, errorCode: 'IMAGE_TAINTED' } }];
+      }
+      toastInjection = inj;
+      return [{ result: null }];
+    },
+  });
+
+  await h.listeners.onClicked(
+    { menuItemId: 'photodew-edit-image', srcUrl: 'https://restricted.example.test/sample.jpg', frameId: 0 },
+    { id: 77, windowId: 1 },
+  );
+
+  assert.ok(toastInjection && typeof toastInjection.func === 'function');
+  assert.equal(toastInjection.args[1], true);
+  assert.equal(toastInjection.args[2], 'ar');
+
+  const appended = [];
+  const pageRealm = vm.createContext({
+    document: {
+      getElementById: () => null,
+      createElement: () => ({
+        id: '',
+        dir: '',
+        lang: '',
+        textContent: '',
+        style: {},
+        setAttribute: () => {},
+        remove: () => {},
+      }),
+      body: {
+        appendChild: (node) => {
+          appended.push(node);
+          return node;
+        },
+      },
+    },
+    setTimeout: () => 0,
+  });
+
+  vm.runInContext(`(${toastInjection.func.toString()})`, pageRealm)(...toastInjection.args);
+  assert.equal(appended.length, 1);
+  assert.equal(appended[0].dir, 'rtl');
+  assert.equal(appended[0].lang, 'ar');
+  assert.equal(appended[0].style.left, '16px');
+  assert.equal(appended[0].style.marginInlineEnd, '16px');
+  assert.equal(appended[0].style.lineHeight, '1.65');
 });
 

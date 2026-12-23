@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Verify 100% 36-locale i18n completeness AND real translations for PhotoDew Chrome Extension.
+// Verify 100% 36-locale i18n completeness, placeholder parity, and anti-English-stuffing
+// for PhotoDew Chrome Extension (Hard Lock #1).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -13,15 +14,52 @@ export const EXPECTED_LOCALES = [
   'fi', 'nb', 'sk', 'bg', 'hr', 'ca',
 ];
 
-// Minimal allowlist of non-translatable brand/proper tokens, URLs, and Chrome i18n placeholders.
-// A message is exempt from identical-to-en checks ONLY if removing these leaves no translatable letters.
-const BRAND_ALLOWLIST_RE = /\b(PhotoDew|GitHub|MIT)\b/gi;
+const NON_LATIN_LOCALES = new Set([
+  'zh_CN', 'zh_TW', 'ja', 'ko', 'ru', 'uk', 'bg', 'el',
+  'ar', 'he', 'fa', 'hi', 'bn', 'th',
+]);
+
+// Minimal allowlist of non-translatable brand/proper tokens, URLs, units, and Chrome i18n placeholders.
+const BRAND_ALLOWLIST_RE = /\b(PhotoDew|GitHub|Chrome|MB|KB|GB|PNG|WebP|PSD)\b/gi;
+const ALLOWLISTED_LATIN_WORDS = new Set([
+  'photodew', 'github', 'chrome', 'mb', 'kb', 'gb', 'png', 'webp', 'psd',
+  'photodew.com', 'beta.photodew.com', 'com', 'beta', 'https', 'http',
+]);
 const URL_RE = /https?:\/\/[^\s)]+/gi;
+const DOMAIN_RE = /\b(?:beta\.)?photodew\.com\b/gi;
 const PLACEHOLDER_RE = /\$[A-Za-z0-9_]+\$|\$\d+/g;
+
+// Unambiguously English UI words that do not occur naturally together in non-English Latin locales.
+const STRICT_EN_UI_WORDS = new Set([
+  'right-click', 'webpage', 'settings', 'choose', 'directly', 'device',
+  'restricts', 'exceeds', 'expired', 'unavailable', 'please', 'again',
+  'instead', 'cannot', 'cross-origin', 'handoff', 'saved', 'locally',
+  'trigger', 'receive', 'took', 'environment', 'target', 'preview',
+  'with', 'your', 'this', 'that', 'into', 'then', 'when', 'which',
+  'stay', 'edit', 'save', 'try', 'first', 'reading', 'allow',
+  'uploads', 'uploaded', 'capturing', 'rules', 'protected', 'opens',
+  'found', 'could', 'private', 'standard',
+]);
+
+// High-signal multi-word English UI phrases that must never leak verbatim into non-en locales.
+const ENGLISH_PHRASE_STUFFING_RE = [
+  /\bcross-origin\b/i,
+  /\bopen\s+source\b/i,
+  /\blocal\s*&\s*private\b/i,
+  /\blocal\s+handoff\b/i,
+  /\btarget\s+environment\b/i,
+  /\bright-click\b/i,
+  /\bedit\s+with\b/i,
+  /\btry\s+again\b/i,
+  /\bsave\s+(?:it|the\s+image)\b/i,
+  /\bvisible\s+page\b/i,
+  /\b0\s*b\s+upload/i,
+];
 
 export function hasTranslatableContent(enMessage) {
   const stripped = String(enMessage)
     .replace(URL_RE, '')
+    .replace(DOMAIN_RE, '')
     .replace(PLACEHOLDER_RE, '')
     .replace(BRAND_ALLOWLIST_RE, '')
     .replace(/[^\p{L}]+/gu, '');
@@ -35,6 +73,73 @@ function normalizeMessage(value) {
 function extractPlaceholders(value) {
   const matches = String(value).match(PLACEHOLDER_RE);
   return matches ? [...new Set(matches)].sort() : [];
+}
+
+function stripAllowlistedTokens(value) {
+  return String(value)
+    .replace(URL_RE, ' ')
+    .replace(DOMAIN_RE, ' ')
+    .replace(PLACEHOLDER_RE, ' ')
+    .replace(BRAND_ALLOWLIST_RE, ' ');
+}
+
+function extractLatinWords(value) {
+  const cleaned = stripAllowlistedTokens(value);
+  const matches = cleaned.match(/[A-Za-z]+(?:-[A-Za-z]+)*/g) || [];
+  return matches
+    .map((w) => w.toLowerCase())
+    .filter((w) => w.length >= 2 && !ALLOWLISTED_LATIN_WORDS.has(w));
+}
+
+function findSharedEnglishTrigram(enMsg, locMsg) {
+  const enWords = extractLatinWords(enMsg);
+  const locWords = extractLatinWords(locMsg);
+  if (enWords.length < 3 || locWords.length < 3) return null;
+
+  const enTrigrams = new Set();
+  for (let i = 0; i <= enWords.length - 3; i += 1) {
+    enTrigrams.add(`${enWords[i]} ${enWords[i + 1]} ${enWords[i + 2]}`);
+  }
+  for (let i = 0; i <= locWords.length - 3; i += 1) {
+    const tri = `${locWords[i]} ${locWords[i + 1]} ${locWords[i + 2]}`;
+    if (enTrigrams.has(tri)) return tri;
+  }
+  return null;
+}
+
+export function detectEnglishStuffing(locale, enMsg, locMsg) {
+  if (locale === 'en') return null;
+
+  if (hasTranslatableContent(enMsg) && normalizeMessage(locMsg) === normalizeMessage(enMsg)) {
+    return `appears untranslated (identical to en: ${JSON.stringify(enMsg)})`;
+  }
+
+  for (const re of ENGLISH_PHRASE_STUFFING_RE) {
+    const hit = String(locMsg).match(re);
+    if (hit) {
+      return `contains untranslated English UI phrase ${JSON.stringify(hit[0])}`;
+    }
+  }
+
+  const sharedTrigram = findSharedEnglishTrigram(enMsg, locMsg);
+  if (sharedTrigram) {
+    return `contains verbatim 3+ English word sequence from en: ${JSON.stringify(sharedTrigram)}`;
+  }
+
+  const latinWords = extractLatinWords(locMsg);
+  if (NON_LATIN_LOCALES.has(locale)) {
+    if (latinWords.length >= 2) {
+      return `contains ${latinWords.length} non-allowlisted English/Latin words (${latinWords.slice(0, 5).join(', ')})`;
+    }
+  } else {
+    const strictHits = latinWords.filter((w) => STRICT_EN_UI_WORDS.has(w));
+    const uniqueHits = [...new Set(strictHits)];
+    if (uniqueHits.length >= 2) {
+      return `contains ${uniqueHits.length} non-allowlisted common English UI words (${uniqueHits.slice(0, 5).join(', ')})`;
+    }
+  }
+
+  return null;
 }
 
 function collectReferencedKeys(repoRoot) {
@@ -106,8 +211,9 @@ export function verifyLocales({ localesDir = path.join(ROOT, '_locales'), checkR
         const enMsg = en[k].message;
         const locMsg = dict[k].message;
 
-        if (hasTranslatableContent(enMsg) && normalizeMessage(locMsg) === normalizeMessage(enMsg)) {
-          errors.push(`${loc}.${k} appears untranslated (identical to en: ${JSON.stringify(enMsg)})`);
+        const stuffingIssue = detectEnglishStuffing(loc, enMsg, locMsg);
+        if (stuffingIssue) {
+          errors.push(`${loc}.${k} ${stuffingIssue}`);
         }
 
         const expectedPlaceholders = extractPlaceholders(enMsg);
@@ -155,5 +261,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     console.error(`Extension i18n check FAILED (${result.errors.length} issues):\n${result.errors.join('\n')}`);
     process.exit(1);
   }
-  console.log(`Extension i18n OK: ${result.localeCount} locales x ${result.keyCount} keys (100% real-translation coverage)`);
+  console.log(`Extension i18n OK: ${result.localeCount} locales x ${result.keyCount} keys (100% real-translation coverage, 0 English stuffing)`);
 }

@@ -29,11 +29,14 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Verify 36-locale i18n completeness
+      - name: Hard Lock 1 — Verify 36-locale i18n completeness & anti-English-stuffing
         run: node scripts/verify-i18n.mjs
 
+      - name: Hard Lock 2 — Verify copy compliance redlines & paid/Pro blocklist
+        run: node scripts/check-copy-compliance.mjs
+
       - name: Run unit and fault-injection tests
-        run: node --test test/*.test.mjs
+        run: npm test
 
       - name: Run real Chromium MV3 E2E suite
         run: xvfb-run -a node test/e2e-mv3.mjs
@@ -44,7 +47,7 @@ jobs:
           bash scripts/build-zip.sh
           ZIP_FILE="$(ls -1 dist/photodew-chrome-extension-*.zip)"
           bash scripts/build-zip.sh --verify-zip "$ZIP_FILE"
-          if unzip -Z1 "$ZIP_FILE" | grep -E '(^|/)node_modules(/|$)|(^|/)test(/|$)|(^|/)package\.json$|(^|/)package-lock\.json$|(^|/)\.github(/|$)|(^|/)\.git(/|$)|(^|/)\.DS_Store$|(^|/)__MACOSX(/|$)'; then
+          if unzip -Z1 "$ZIP_FILE" | grep -E '(^|/)node_modules(/|$)|(^|/)test(/|$)|(^|/)docs(/|$)|(^|/)store-assets(/|$)|(^|/)scripts(/|$)|(^|/)package\.json$|(^|/)package-lock\.json$|(^|/)\.github(/|$)|(^|/)\.git(/|$)|(^|/)\.DS_Store$|(^|/)__MACOSX(/|$)'; then
             echo "ERROR: Forbidden entry found in $ZIP_FILE" >&2
             exit 1
           fi

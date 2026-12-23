@@ -20,6 +20,9 @@ verify_zip() {
     const forbiddenPatterns = [
       /(^|\/)node_modules(\/|$)/,
       /(^|\/)test(\/|$)/,
+      /(^|\/)docs(\/|$)/,
+      /(^|\/)store-assets(\/|$)/,
+      /(^|\/)scripts(\/|$)/,
       /(^|\/)package\.json$/,
       /(^|\/)package-lock\.json$/,
       /(^|\/)\.github(\/|$)/,
@@ -82,6 +85,7 @@ if [[ "${1:-}" == "--verify-zip" ]]; then
 fi
 
 node scripts/verify-i18n.mjs
+node scripts/check-copy-compliance.mjs
 
 VERSION="$(node -e "const m = JSON.parse(require('fs').readFileSync('manifest.json','utf8')); if (m.manifest_version !== 3) process.exit(1); console.log(m.version);")"
 OUT_DIR="${PHOTODEW_ZIP_OUT_DIR:-$ROOT_DIR/dist}"
@@ -105,6 +109,9 @@ zip -r -X "$ZIP_PATH" \
   _locales \
   -x "node_modules/*" "*/node_modules/*" \
      "test/*" "*/test/*" \
+     "docs/*" "*/docs/*" \
+     "store-assets/*" "*/store-assets/*" \
+     "scripts/*" "*/scripts/*" \
      "package.json" "*/package.json" \
      "package-lock.json" "*/package-lock.json" \
      ".github/*" "*/.github/*" \

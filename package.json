@@ -5,7 +5,8 @@
   "description": "PhotoDew Chrome Extension (MV3) — Zero-upload local image handoff",
   "scripts": {
     "verify:i18n": "node scripts/verify-i18n.mjs",
-    "test": "node --test test/*.test.mjs",
+    "verify:compliance": "node scripts/check-copy-compliance.mjs",
+    "test": "node scripts/verify-i18n.mjs && node scripts/check-copy-compliance.mjs && node --test test/*.test.mjs",
     "test:e2e": "node test/e2e-mv3.mjs",
     "build:zip": "bash scripts/build-zip.sh"
   },

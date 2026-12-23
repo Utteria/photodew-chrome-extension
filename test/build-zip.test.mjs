@@ -34,6 +34,9 @@ test('build-zip.sh excludes node_modules, test, package.json, package-lock.json,
     const forbidden = [
       /(^|\/)node_modules(\/|$)/,
       /(^|\/)test(\/|$)/,
+      /(^|\/)docs(\/|$)/,
+      /(^|\/)store-assets(\/|$)/,
+      /(^|\/)scripts(\/|$)/,
       /(^|\/)package\.json$/,
       /(^|\/)package-lock\.json$/,
       /(^|\/)\.github(\/|$)/,
@@ -73,6 +76,8 @@ test('build-zip.sh excludes nested forbidden files injected inside allowlisted d
 
     fs.mkdirSync(path.join(tmpRepo, 'icons', 'node_modules', 'leak'), { recursive: true });
     fs.writeFileSync(path.join(tmpRepo, 'icons', 'node_modules', 'leak', 'index.js'), 'leak');
+    fs.mkdirSync(path.join(tmpRepo, 'icons', 'docs'), { recursive: true });
+    fs.writeFileSync(path.join(tmpRepo, 'icons', 'docs', 'COPY-COMPLIANCE-REDLINES.md'), '# doc');
     fs.writeFileSync(path.join(tmpRepo, 'icons', 'package.json'), '{}');
     fs.writeFileSync(path.join(tmpRepo, 'icons', '.DS_Store'), 'junk');
 
@@ -83,6 +88,7 @@ test('build-zip.sh excludes nested forbidden files injected inside allowlisted d
       .filter(Boolean);
 
     assert.equal(entries.some((e) => e.includes('node_modules')), false);
+    assert.equal(entries.some((e) => e.includes('docs/')), false);
     assert.equal(entries.some((e) => e.includes('package.json')), false);
     assert.equal(entries.some((e) => e.includes('.DS_Store')), false);
   } finally {
@@ -105,6 +111,9 @@ test('build-zip.sh self-check fault injection: fails non-zero when forbidden ent
     const forbiddenPayloads = [
       { relPath: 'node_modules/playwright/index.js', content: 'module.exports = {};' },
       { relPath: 'test/e2e-mv3.mjs', content: '// test' },
+      { relPath: 'docs/COPY-COMPLIANCE-REDLINES.md', content: '# redlines' },
+      { relPath: 'store-assets/LISTING_COPY.md', content: '# listing' },
+      { relPath: 'scripts/check-copy-compliance.mjs', content: '// script' },
       { relPath: 'package.json', content: '{}' },
       { relPath: 'package-lock.json', content: '{}' },
       { relPath: '.github/workflows/ci.yml', content: 'name: CI' },

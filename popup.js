@@ -11,16 +11,18 @@ const ERROR_CODE_KEYS = {
 
 const ERROR_FALLBACKS = {
   errorImageTooLarge:
-    "Image exceeds the browser's local handoff limit (8 MB). Save it to your device and open it directly in PhotoDew.",
+    'This image is too large to send directly from the webpage. Save the image to your computer first, then drag it into PhotoDew.',
   errorCaptureRestricted:
-    'Chrome restricts capturing this page (such as chrome:// or store pages). Try again on a regular webpage.',
+    'The browser does not allow capturing system or store pages. Please try again on a regular webpage.',
   errorImageTainted:
-    "This image is protected by the site's cross-origin rules and cannot be captured locally. Save it to your device and open it in PhotoDew instead.",
-  errorCaptureFailed: 'Could not capture image locally. Please try again.',
+    'This website restricts reading this image directly. Save the image to your computer first, then drag it into PhotoDew.',
+  errorCaptureFailed: 'Could not capture the image locally. Please try again.',
 };
 
 function applyI18n() {
-  const rtl = ['ar', 'he', 'fa'].includes((chrome.i18n?.getUILanguage?.() || '').split('-')[0].toLowerCase());
+  const uiLang = String(chrome.i18n?.getUILanguage?.() || 'en').replace(/_/g, '-');
+  const rtl = ['ar', 'he', 'fa'].includes(uiLang.split(/[-_]/)[0].toLowerCase());
+  document.documentElement.lang = uiLang;
   document.documentElement.dir = rtl ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');

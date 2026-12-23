@@ -133,6 +133,7 @@ function createContentHarness(options = {}) {
       },
     },
     i18n: {
+      getUILanguage: () => options.uiLanguage || 'en',
       getMessage: (key) => options.i18n?.[key] || `i18n:${key}`,
     },
   };
@@ -234,4 +235,46 @@ test('on 15s timeout, removes message listener (no leak), does not ACK, and disp
   const countAtTimeout = h.postedWindowMessages.length;
   h.advanceTime(5000);
   assert.equal(h.postedWindowMessages.length, countAtTimeout);
+});
+
+test('forwards resized, originalWidth, originalHeight metadata only when payload.resized === true', () => {
+  const hResized = createContentHarness({
+    hash: '#ext-handoff=resized-1',
+    consumeResponse: {
+      ok: true,
+      payload: {
+        bytesBase64: Buffer.from('webp-bytes').toString('base64'),
+        filename: 'photo.webp',
+        mimeType: 'image/webp',
+        resized: true,
+        originalWidth: 4000,
+        originalHeight: 3000,
+      },
+    },
+  });
+  assert.equal(hResized.postedWindowMessages.length, 1);
+  assert.equal(hResized.postedWindowMessages[0].data.resized, true);
+  assert.equal(hResized.postedWindowMessages[0].data.originalWidth, 4000);
+  assert.equal(hResized.postedWindowMessages[0].data.originalHeight, 3000);
+
+  const hPlain = createContentHarness({ hash: '#ext-handoff=plain-1' });
+  assert.equal(hPlain.postedWindowMessages.length, 1);
+  assert.equal(hPlain.postedWindowMessages[0].data.resized, undefined);
+  assert.equal(hPlain.postedWindowMessages[0].data.originalWidth, undefined);
+  assert.equal(hPlain.postedWindowMessages[0].data.originalHeight, undefined);
+});
+
+test('showNotice applies RTL direction, left/logical side margin, and comfortable line-height for he/ar/fa', () => {
+  const h = createContentHarness({
+    hash: '#ext-handoff=expired-rtl',
+    uiLanguage: 'he',
+    consumeResponse: { ok: false, payload: null, errorCode: 'HANDOFF_EXPIRED' },
+    i18n: { handoffErrorExpired: 'העברת התמונה פגה' },
+  });
+  assert.equal(h.appendedNodes.length, 1);
+  assert.equal(h.appendedNodes[0].dir, 'rtl');
+  assert.equal(h.appendedNodes[0].lang, 'he');
+  assert.equal(h.appendedNodes[0].style.left, '16px');
+  assert.equal(h.appendedNodes[0].style.marginInlineEnd, '16px');
+  assert.equal(h.appendedNodes[0].style.lineHeight, '1.65');
 });

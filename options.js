@@ -2,7 +2,9 @@ const DEFAULT_ORIGIN = 'https://photodew.com';
 const ALLOWED_ORIGINS = new Set(['https://photodew.com', 'https://beta.photodew.com']);
 
 function applyI18n() {
-  const rtl = ['ar', 'he', 'fa'].includes((chrome.i18n?.getUILanguage?.() || '').split('-')[0].toLowerCase());
+  const uiLang = String(chrome.i18n?.getUILanguage?.() || 'en').replace(/_/g, '-');
+  const rtl = ['ar', 'he', 'fa'].includes(uiLang.split(/[-_]/)[0].toLowerCase());
+  document.documentElement.lang = uiLang;
   document.documentElement.dir = rtl ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
