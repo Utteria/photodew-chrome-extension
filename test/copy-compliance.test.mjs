@@ -213,3 +213,58 @@ test('check-copy-compliance.mjs fault injection: fails exit 1 when required KYB 
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 });
+
+test('check-copy-compliance.mjs fault injection: rejects non-role @utteria.com emails while allowing support@utteria.com', () => {
+  const tmpRoot = createCleanFixtureRoot();
+  try {
+    // Allowlist verification: role email support@utteria.com (any casing) must pass cleanly.
+    const readmePath = path.join(tmpRoot, 'README.md');
+    const baseReadme = fs.readFileSync(readmePath, 'utf8');
+    fs.writeFileSync(readmePath, `${baseReadme}\nSupport: support@utteria.com / SUPPORT@UTTERIA.COM\n`);
+    const okOut = execFileSync(process.execPath, [CHECK_SCRIPT, '--root', tmpRoot], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    });
+    assert.match(okOut, /Copy compliance OK: 0 violations/);
+    fs.writeFileSync(readmePath, baseReadme);
+
+    // Dynamically assemble neutral synthetic non-role email so this test file itself stays 100% clean.
+    const syntheticEmail = ['alice', 'utteria.com'].join('@');
+    const targets = [
+      path.join(tmpRoot, 'README.md'),
+      path.join(tmpRoot, 'PRIVACY.md'),
+      path.join(tmpRoot, 'store-assets', 'LISTING_COPY.md'),
+    ];
+
+    for (const file of targets) {
+      const original = fs.readFileSync(file, 'utf8');
+      try {
+        fs.writeFileSync(file, `${original}\nContact: ${syntheticEmail}\n`);
+        let failed = false;
+        try {
+          execFileSync(process.execPath, [CHECK_SCRIPT, '--root', tmpRoot], {
+            cwd: ROOT,
+            encoding: 'utf8',
+            stdio: 'pipe',
+          });
+        } catch (err) {
+          failed = true;
+          assert.equal(err.status, 1, `Expected exit 1 for ${syntheticEmail} in ${path.basename(file)}`);
+          assert.ok(
+            String(err.stderr).includes('non-role-utteria-email'),
+            `Expected non-role-utteria-email in stderr, got: ${err.stderr}`,
+          );
+          assert.ok(
+            String(err.stderr).includes('non-role @utteria.com email (use support@utteria.com)'),
+            `Expected rule label in stderr, got: ${err.stderr}`,
+          );
+        }
+        assert.equal(failed, true, `check-copy-compliance.mjs must reject ${syntheticEmail}`);
+      } finally {
+        fs.writeFileSync(file, original);
+      }
+    }
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
